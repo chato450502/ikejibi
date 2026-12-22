@@ -1623,10 +1623,8 @@ html{ font-synthesis:none; }
   height:calc(var(--cw) * 1.36 + var(--v-3));      /* 上下にのぞく動画まで入る高さ */
 }
 .reel--y.is-3d li{ top: var(--v-3); }
-.reel--y.is-3d{ touch-action:pan-y; }            /* 題名の上：上下はページのスクロール、左右は列を回す */
-.reel--y.is-3d::before{                          /* 画像の上：上下でも列を回す（画像と画像のすき間も含めて受け取る） */
-  content:""; position:absolute; left:0; top: var(--v-3); bottom:0;
-  width:calc(var(--cw) + var(--h-2));
+.reel--y.is-3d::before{                          /* 指で回せる範囲：列の全体（画像・題名と、そのすき間） */
+  content:""; position:absolute; left:0; right:0; top: var(--v-3); bottom:0;
 }
 .reel--y.is-3d::before,
 .reel--y.is-3d .yt-thumb{ touch-action:pinch-zoom; }
@@ -3056,8 +3054,8 @@ html{ font-synthesis:none; }
      ・5秒ごとに1つ進む。ショート動画とふつうの動画は、同時に動かないよう半分ずらす
      ・となりの動画を押すと真ん中に来る。真ん中の動画を押すと再生する
      ・ショート動画は、指で左右に動かせる
-     ・ふつうの動画（縦の列）は、画像の上なら上下でも左右でも、題名の上なら左右に動かせる。
-       題名の上での上下は、ページのスクロールに使う（ここで画面が止まってしまわないように）
+     ・ふつうの動画（縦の列）は、画像の上でも題名の上でも、指で上下・左右に動かせる。
+       ページのスクロールは、列の外（左右の余白、上の点線のあたり、下のボタン）から
      ・止まる条件：触れている／マウスが乗っている／キーボードで移った／一時停止ボタン／画面の外／小窓が開いている */
   var reels = [];
   function Reel(root) {
@@ -3188,12 +3186,12 @@ html{ font-synthesis:none; }
     root.addEventListener('pointercancel', up);
     root.addEventListener('lostpointercapture', up);
     /* 指。列を動かすとわかったら、ページのスクロールを止めて最後まで受け取る */
-    var onThumb = false, side = false;                    /* 縦の列：画像の上から始めたか／左右に動かしているか */
+    var side = false;                                     /* 縦の列を、左右に動かしているか */
     root.addEventListener('touchstart', function (e) {
       if (e.touches.length > 1) { if (mode) end(e.timeStamp); return; }
       var t = e.touches[0];
       side = false;
-      onThumb = vertical && t.clientX - root.getBoundingClientRect().left < parts[0].thumb.offsetWidth + 14;
+      if (vertical && t.clientY < items[0].getBoundingClientRect().top) return;   /* 点線のあたりは、ページのスクロール */
       begin(t.clientX, t.clientY, e.timeStamp);
     }, { passive: true });
     root.addEventListener('touchmove', function (e) {
@@ -3202,8 +3200,7 @@ html{ font-synthesis:none; }
       if (vertical) {
         if (mode === 'pending' && !side) {
           var dx = Math.abs(x - px), dy = Math.abs(y - py);
-          if (dx > 5 && dx > dy * (onThumb ? 1 : 0.6)) { side = true; py = lp = px * SIDE; }
-          else if (!onThumb) { if (dy > 10) mode = ''; return; }
+          if (dx > 5 && dx > dy) { side = true; py = lp = px * SIDE; }
         }
         if (side) { y = x * SIDE; x = px; }               /* 左右の動きを、上下の動きに読みかえる */
       }
