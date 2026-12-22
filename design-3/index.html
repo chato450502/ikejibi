@@ -1482,6 +1482,8 @@ body{ font-size:15px; letter-spacing:.06em; line-height:1.6; }
   --band-yt:   #FFFFFF;
   --band-access:#F1E2D4;
   --gap: 7px;             /* 白いブロックどうしの隙間 */
+  --sec: 50px;            /* 各ブロックの縦の余白（ブロックどうしの間、色の帯の中の上下）。ここを変えれば全部変わる */
+  --sec-mq: calc(var(--sec) - var(--v-1));       /* 横に流れる列の下。列の中に 11px の余白があるので、その分を引く */
 
   --font: "Kiwi Maru", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-en: "Kiwi Maru", "Hiragino Maru Gothic ProN", sans-serif;
@@ -1548,7 +1550,7 @@ body{ background:var(--cream); }
 /* ============================================================
    現在の診療状況：白いカードに1行で
    ============================================================ */
-.hero-wrap + .container > .status:first-child{ margin-top: calc(var(--v-1) * 4.5); }
+.hero-wrap + .container > .status:first-child{ margin-top: var(--sec); }
 .status{
   display:flex; align-items:center; justify-content:center; column-gap: var(--h-3);
   min-height:62px; padding:0 var(--h-1);
@@ -1564,7 +1566,7 @@ body{ background:var(--cream); }
    診療時間
    ============================================================ */
 #hours,
-#reserve{ margin-top: calc(var(--v-1) * 4.5); }
+#reserve{ margin-top: var(--sec); }
 #hours .sec-head{ margin-bottom: calc(var(--v-1) * .75); }
 .hours{ background:#fff; }
 .hours .c-time{ width:94.5px; }                  /* 94.5 = 7 × 13.5 */
@@ -1630,7 +1632,7 @@ body{ background:var(--cream); }
 
 /* ---- アクセス・駐車場へのカード ---- */
 .access-card{
-  margin-top: calc(var(--v-1) * 4.5);
+  margin-top: var(--sec);
   padding-block: var(--v-1);
   border-radius:6px;
   color:var(--title);
@@ -1641,7 +1643,7 @@ body{ background:var(--cream); }
 /* ============================================================
    検査・診療のご案内：白い地に、ベージュのカード
    ============================================================ */
-#osusume{ margin-top: calc(var(--v-1) * 4.5); padding-block: calc(var(--v-1) * 2.75) var(--v-2); background:#fff; }
+#osusume{ margin-top: var(--sec); padding-block: var(--sec) var(--sec-mq); background:#fff; }
 .pick{ min-height:418px; border:0; border-radius:0; background:var(--beige); }   /* 418 = 11 × 38 */
 .pick-img{ aspect-ratio: 273 / 159; }
 .pick h3{ min-height:0; padding: calc(var(--v-1) * 1.25) calc(var(--h-1) * 3.5) 0; border-bottom:0; line-height:1.53; }
@@ -1664,12 +1666,13 @@ body{ background:var(--cream); }
 
 /* ============================================================
    池田耳鼻科でできること：緑の地に、白いカード
-   ・デザイン案に見出しがないので、見出しは読み上げ用にだけ残している。一時停止ボタンはカードの上のすき間に置く
+   ・見出しは白い文字。大きさと余白は「検査・診療のご案内」と同じ
    ・人物の絵は F案（ikejibi_top_v5f.html）と同じもの
    ============================================================ */
-#menu{ padding-block: calc(var(--v-1) * 2.5); }
-#menu .sec-head{ height:0; margin:0; }
-#menu .sec-head .mq-toggle{ top:-23px; margin:0; background:transparent; color:#fff; }
+#menu{ padding-block: var(--sec) var(--sec-mq); }
+#menu .sec-head{ margin-bottom: calc(var(--v-1) * 1.25); }
+#menu .h2{ color:#fff; }
+#menu .sec-head .mq-toggle{ background:transparent; color:#fff; }
 .menu-card{
   min-height:396px;                              /* 396 = 11 × 36 */
   padding: calc(var(--v-1) * 2.5) calc(var(--h-1) * 2.5) var(--v-3);
@@ -1687,13 +1690,13 @@ body{ background:var(--cream); }
 }
 .menu-chip{ padding:0 var(--h-1); border-radius:6px; background:var(--chip); font-size:13px; line-height:29px; letter-spacing:.04em; white-space:nowrap; }
 .menu-card .more{ margin-top:auto; }
-.menu-detail{ border-radius:0; }
+.menu-detail{ margin-bottom: var(--v-1); border-radius:0; }
 #menu :focus-visible{ outline:3px solid var(--yellow); outline-offset:2px; }
 
 /* ============================================================
    主な診療料金の目安：1行ずつ白いブロックに
    ============================================================ */
-#price{ padding-block: calc(var(--v-1) * 4.5); }
+#price{ padding-block: var(--sec); }
 .price-table{ margin-top: calc(var(--gap) * -1); border-spacing:0 var(--gap); }
 .price-table thead th:first-child,
 .price-table thead th:last-child{ border-radius:0; }
@@ -1707,18 +1710,18 @@ body{ background:var(--cream); }
 /* ============================================================
    院内のようす：カードにせず、地の上に写真と文字を直接置く
    ============================================================ */
-#facility{ padding-block: calc(var(--v-1) * 4.5) var(--v-3); }
+#facility{ padding-block: var(--sec) var(--sec-mq); }
 #facility .sec-head{ margin-bottom:4px; }
 #osusume .sec-head{ margin-bottom: calc(var(--v-1) * 1.25); }
 .fac-btn{ border-radius:0; background:none; }
 .fac-name{ min-height: var(--v-6); border-bottom:0; font-size:15px; }
 .fac-name::after{ right:3px; background-color:#fff; }
-.fac-txt{ align-items:flex-start; min-height:0; padding:4px var(--h-1) var(--v-1); letter-spacing:.06em; }
+.fac-txt{ align-items:flex-start; min-height:0; padding:4px var(--h-1) 0; letter-spacing:.06em; }
 
 /* ============================================================
    いけぞうチャンネル
    ============================================================ */
-#youtube{ padding-block: var(--v-3) var(--v-4); }
+#youtube{ padding-block: var(--sec); }
 #youtube .sec-head{ margin-bottom: calc(var(--v-1) * 2.5); }
 .yt-grid{ column-gap: var(--h-7); }
 .yt-thumb{ background:#D9D9D9; }
@@ -1732,7 +1735,7 @@ body{ background:var(--cream); }
 /* ============================================================
    お知らせ：点線で区切る
    ============================================================ */
-#news{ padding-block: calc(var(--v-1) * 4.5); }
+#news{ padding-block: var(--sec); }
 #news .sec-head{ margin-bottom: var(--v-1); }
 .news{ margin-top:0; border-top:0; }
 .news,
@@ -1760,7 +1763,7 @@ body{ background:var(--cream); }
 /* ============================================================
    アクセス
    ============================================================ */
-#access{ padding-block: calc(var(--v-1) * 2.75) var(--v-7); }
+#access{ padding-block: var(--sec) calc(var(--sec) + 37px); }   /* 37px は、境目に立っているいけぞうの頭の分 */
 .map{ margin-top:0; aspect-ratio:8 / 5; }
 @media (max-width: 374px){ .access-info div{ grid-template-columns:63px 1fr; } }   /* 住所が1行に収まるように */
 
@@ -2160,7 +2163,7 @@ body{ background:var(--cream); }
 <section class="blk band" id="menu" style="--bg:var(--band-menu)" data-detail="inline" aria-labelledby="menu-title">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <h2 class="h2 sr-only" id="menu-title">池田耳鼻科でできること</h2>
+      <h2 class="h2" id="menu-title">池田耳鼻科でできること</h2>
       <button class="mq-toggle" type="button" aria-pressed="false" title="一時停止" aria-controls="menu-track">
         <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.4" height="12" rx="1"/><rect x="13.6" y="6" width="3.4" height="12" rx="1"/></svg>
         <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8a.8.8 0 0 0-1.2.7z"/></svg>
