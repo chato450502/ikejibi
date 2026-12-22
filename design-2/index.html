@@ -1,0 +1,3230 @@
+<!DOCTYPE html>
+<html lang="ja" data-variant="v6b">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>池田耳鼻咽喉科｜愛知県東海市の耳鼻いんこう科</title>
+<meta name="description" content="愛知県東海市大田町の池田耳鼻咽喉科。名鉄太田川駅北口から徒歩2分、駐車場35台。時間予約と順番受付が使えます。みみ・はな・のどの診療、アレルギー検査、いびき検査、オンライン診療に対応しています。">
+<meta name="robots" content="noindex">
+<script>
+/* 最初の描画より前に決めること
+   ・動きを減らすか（端末の設定、またはアニメーション試作のスイッチ ikejibi-motion）
+   ・オープニングを出すか（このタブで1回だけ。URLに #〜 が付いているときは出さない。?op を付けると毎回出す）
+   ・下のスクリプトが3.5秒以内に動かなければ、隠していた要素をすべて表示する */
+(function(){var d=document.documentElement,m=null,s=null;
+try{m=localStorage.getItem('ikejibi-motion');s=sessionStorage.getItem('ikejibi-op-v6b');}catch(e){}
+var r=m==='reduce'||(m!=='full'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+d.classList.add(r?'is-reduced':'is-motion');
+var force=/[?&]op(=|&|$)/.test(location.search);
+if(!r&&(force||(!s&&!location.hash)))d.classList.add('op');
+setTimeout(function(){if(!window.__ike){d.classList.remove('is-motion','op');d.classList.add('is-reduced');}},3500);})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   池田耳鼻咽喉科 リニューアル案 v6b デザイン案2（iPhone 18 Pro - 4.png）のコーディング
+   ・デザイン案1（ikejibi_top_v6a.html）をもとに、末尾の「v6b」の部分で上書きしている
+   ・書体は Kiwi Maru、配色は青が中心。色の帯は上下がふくらんだ形
+   ・いけぞうチャンネルは3Dスクロール（ショート動画は横、ふつうの動画は縦）
+   ・余白ルールは v2〜v4 と同じ
+       縦方向 … 11px の倍数（--v-*）
+       横方向 … 7px の倍数（--h-*）
+   ・動かすのは transform と opacity だけ（横に流れる列は transform で動かしている）
+   ============================================================ */
+
+:root{
+  --v-1: 11px;   --v-2: 22px;   --v-3: 33px;   --v-4: 44px;
+  --v-5: 55px;   --v-6: 66px;   --v-7: 77px;   --v-8: 88px;
+  --v-10: 110px;
+
+  --h-1: 7px;    --h-2: 14px;   --h-3: 21px;   --h-4: 28px;
+  --h-5: 35px;   --h-6: 42px;   --h-7: 49px;   --h-8: 56px;
+  --h-14: 98px;
+
+  --container: 637px;   /* 7 × 91（PC で広がりすぎないように） */
+  --wide:      721px;   /* 7 × 103（メインビジュアル） */
+
+  /* ---- 配色（v4 のラフの色を引き継ぐ） ---- */
+  --title:     #613737;   /* 見出し */
+  --ink:       #4D4545;   /* 本文（v4 の #555 より少し濃く。文字を大きくしたぶん、読みやすさを優先） */
+  --beige:     #F1E2D4;   /* カードの地 */
+  --pink:      #F8E1D6;   /* 順番受付のカード */
+  --brown:     #A7733F;   /* 時間予約 */
+  --orange:    #F3884B;   /* 順番受付 */
+  --orange-ink:#D9642A;   /* 順番受付の見出し */
+  --mark:      #C5803C;   /* ●・今日の列 */
+  --tri:       #E5AF5E;   /* ▲ */
+  --star:      #805AD3;   /* ★ */
+  --chip:      #D2EBEE;   /* 午前・午後 */
+  --link:      #2A8086;   /* リンク（v4 の #5CB5BA は白地で薄かったので濃くした） */
+  --red:       #D2452A;   /* 休診日 */
+  --num-red:   #E35656;   /* 診療状況の数字 */
+  --line:      #C4BFBF;   /* 診療時間表の線 */
+  --line-soft: #E2D8D0;   /* そのほかの区切り線 */
+  --status-line:#DFC8C0;
+  --op-bg:     #FAF2EA;   /* オープニングの地 */
+
+  /* ブロックごとの地の色（ピックアップ〜料金が同じ色でわかりにくい、への対応） */
+  --band-fac:   #F6ECE1;  /* 当院のようす：ベージュ */
+  --band-menu:  #E5F2F0;  /* できること：うすいミント */
+  --band-yt:    #FBF3DE;  /* いけぞうチャンネル：うすい黄色 */
+  --band-access:#FBEDE7;  /* アクセス：うすいピンク */
+  --access-card:#DCEEEE;  /* アクセス・駐車場へのカード（受付方法のカードと色を分ける） */
+  --access-ink: #2A6F74;
+
+  /* 見出しの前の印の色（ブロックごと） */
+  --ac-hours:  #C5803C;
+  --ac-reserve:#F3884B;
+  --ac-fac:    #A7733F;
+  --ac-pick:   #E5AF5E;
+  --ac-menu:   #4FBFC2;
+  --ac-price:  #B09FDF;
+  --ac-yt:     #FF0033;
+  --ac-news:   #EF93B1;
+  --ac-access: #9FCF45;
+
+  /* ---- 予約ボタン（v2〜v4 と同じ） ---- */
+  --web:       #EB6F17;   /* Web受付。現行サイト・予約サイトと同じ色 */
+  --monshin:   #1583CF;   /* Web問診 */
+
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-en: "Quicksand", "Zen Maru Gothic", sans-serif;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; scroll-padding-top: var(--v-2); -webkit-text-size-adjust:100%; }
+html.is-reduced{ scroll-behavior:auto; }
+
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  background:#fff;
+  font-size:16px;              /* v4 は 15px。「全体的に小さい」への対応 */
+  font-weight:500;
+  line-height:1.8;
+  letter-spacing:.04em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+
+img{ max-width:100%; height:auto; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; }
+p, li, dt, dd, h1, h2, h3, figcaption, th, td{ word-break:auto-phrase; }   /* 日本語を文節の切れ目で折り返す（対応ブラウザのみ） */
+
+/* 左右の余白は 28px（v4 は 42px）。文字を大きくしたぶん、1行に入る量を確保する */
+.container{
+  width:min(100% - var(--h-4) * 2, var(--container));
+  margin-inline:auto;
+}
+.sr-only{
+  position:absolute !important;
+  width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+/* ---- ブロック（セクション）の並び ---- */
+.blk{ margin-top: var(--v-6); }
+.band{
+  padding-block: var(--v-5);
+  background:var(--bg);
+  border-radius: var(--h-4);
+}
+
+/* 見出し：前に小さな色の印を付けて、ブロックの始まりをはっきりさせる */
+.h2{
+  display:flex; align-items:center; column-gap: var(--h-1);
+  margin:0;
+  font-size:21px; font-weight:700; color:var(--title);
+  letter-spacing:.06em; line-height:1.5;
+}
+.h2::before{
+  content:""; flex:0 0 auto;
+  width:7px; height:22px; border-radius:7px;
+  background:var(--ac, var(--mark));
+}
+.sec-head{
+  display:flex; align-items:center; justify-content:space-between; column-gap: var(--h-2);
+  margin-bottom: var(--v-1);
+}
+/* 幅の狭いスマホ（390px未満）では、見出しが折り返さないよう少し小さく */
+@media (max-width: 389px){ .h2{ font-size:19px; } }
+.sec-lead{ margin: 0 auto var(--v-2); font-size:15px; line-height:1.7; }
+
+/* 下線つきのリンク */
+.u-link{
+  color:var(--link);
+  text-decoration:underline;
+  text-underline-offset:.25em;
+  text-decoration-thickness:1px;
+}
+
+/* ============================================================
+   スクロールで現れる演出（.is-motion のときだけ隠す）
+   ============================================================ */
+.is-motion [data-reveal]{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.3,1);
+  transition-delay: var(--d, 0s);
+}
+.is-motion [data-reveal].is-in{ opacity:1; transform:none; }
+
+/* ============================================================
+   オープニング（v4 と同じ）
+   ============================================================ */
+.opening{ display:none; }
+.op .opening{
+  display:block;
+  position:fixed; inset:0;
+  z-index:200;
+  overflow:hidden;
+  background:var(--op-bg);
+  cursor:pointer;
+  transition:opacity .8s ease, visibility .8s;
+  --u: min(calc(100vw / 402), calc(100vh / 874));
+}
+@supports (height: 100dvh){
+  .op .opening{ --u: min(calc(100vw / 402), calc(100dvh / 874)); }
+}
+.opening.is-leaving{ opacity:0; visibility:hidden; }
+.op-c{
+  position:absolute;
+  left:calc(50% + (var(--x) - 201) * var(--u));
+  top: calc(50% + (var(--y) - 437) * var(--u));
+  width:calc(var(--r) * 2 * var(--u));
+  aspect-ratio:1;
+  border-radius:50%;
+  background:var(--bg);
+  transform:translate(-50%, -50%);
+}
+.op-copy{
+  position:absolute;
+  left:calc(50% + (194 - 201) * var(--u));
+  top: calc(50% + (197 - 437) * var(--u));
+  transform:translateX(-50%);
+  display:flex; flex-direction:row-reverse; align-items:flex-start;
+  column-gap:calc(43 * var(--u));
+  margin:0;
+  font-size:calc(28 * var(--u));
+  font-weight:500;
+  color:var(--title);
+  letter-spacing:.36em;
+  line-height:1;
+  white-space:nowrap;
+  opacity:0;
+}
+.op-copy span{ writing-mode:vertical-rl; }
+.op-copy span + span{ padding-top:2.8em; }
+.opening.is-playing .op-copy{ animation:opIn 1.2s ease .3s forwards; }
+@keyframes opIn{ from{ opacity:0; } to{ opacity:1; } }
+
+/* ============================================================
+   ヘッダー
+   ============================================================ */
+.header{ position:relative; z-index:50; background:#fff; }
+.header-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: var(--v-2) var(--h-3) var(--v-2) var(--h-4);
+  max-width: calc(var(--wide) + var(--h-8));
+  margin-inline:auto;
+}
+.brand img{ width:217px; }                 /* 217 = 7 × 31 */
+
+.nav-toggle{
+  position:relative;
+  width:42px; height:42px;
+  padding:0; border:0; background:none;
+  cursor:pointer;
+  flex:0 0 auto;
+}
+.nav-toggle span{
+  position:absolute; left:6px; right:6px;
+  height:2px; border-radius:2px;
+  background:var(--title);
+  transition:transform .25s ease, opacity .25s ease;
+}
+.nav-toggle span:nth-child(1){ top:9px; }
+.nav-toggle span:nth-child(2){ top:20px; }
+.nav-toggle span:nth-child(3){ top:31px; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(11px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-11px) rotate(-45deg); }
+
+.nav{
+  position:absolute; left:0; right:0; top:100%;
+  padding: var(--v-1) var(--h-4) var(--v-3);
+  background:#fff;
+  border-top:1px solid var(--beige);
+  box-shadow:0 22px 33px -22px rgba(97,55,55,.35);
+  opacity:0; visibility:hidden;
+  transform:translateY(-11px);
+  transition:opacity .25s ease, transform .25s ease, visibility .25s;
+}
+.nav.is-open{ opacity:1; visibility:visible; transform:none; }
+.nav ul{ margin:0 auto; padding:0; list-style:none; max-width:var(--container); }
+.nav a{
+  display:flex; align-items:center; justify-content:space-between;
+  padding-block: var(--v-1);
+  border-bottom:1px solid var(--beige);
+  color:var(--title); letter-spacing:.08em;
+}
+.nav a::after{
+  content:""; width:7px; height:7px;
+  border-top:1.5px solid var(--mark); border-right:1.5px solid var(--mark);
+  transform:rotate(45deg);
+}
+
+/* ============================================================
+   メインビジュアル
+   ・slide02.jpg には左右に白い楕円の縁（カッコのような形）が焼き込まれている
+   ・枠を 2.6:1 にして cover で切り抜き、1.07倍に拡大して縁を隠す
+   ・画面幅いっぱいに出す（402px幅で 402 × 155px。v4 は 346 × 117px）
+   ・子ども・ハイタッチ・院長の顔がすべて入る位置（左右 60%）
+   ============================================================ */
+.hero{
+  margin:0 auto;
+  max-width: var(--wide);
+  aspect-ratio: 2.6;
+  overflow:hidden;
+}
+.hero-slide--main{ --pos:60% 50%; --s:1.07; }
+@media (min-width: 750px){ .hero{ border-radius: var(--h-4); } }
+
+/* ============================================================
+   メインビジュアルのスライドショー
+   ・ハイタッチ → 外観 → 院内の水槽 → キッズルーム。5秒ごとに、ふわっと入れ替わる
+     （待合室の写真がないので、院内の水槽とキッズルームを入れている。写真をもらったら差し替える）
+   ・写真ごとに切り抜く位置（--pos）・拡大率（--s）・寄っていく中心（--origin）を変える
+   ・表示中の写真は、ゆっくり4％だけ寄る（transform だけ）
+   ・写真の下に何枚目かの点と一時停止ボタン。写真を指で左右になぞっても切り替わる
+   ・止まるとき：一時停止ボタン／画面の外／ほかのタブ／マウスが乗っている／キーボードで点に移った／オープニング中
+   ・動きを減らす設定：自動では切り替わらない。点を押すと、ぱっと切り替わる
+   ============================================================ */
+.hero{ position:relative; isolation:isolate; touch-action:pan-y; }
+.hero-slide--main{ --origin:50% 20%; }           /* 寄るときに院長の頭が切れないよう、上を支点にする */
+.hero-slide{
+  position:absolute; inset:0; margin:0;
+  opacity:0;
+  transition:opacity 1.2s ease;
+}
+.hero-slide.is-active{ opacity:1; z-index:1; }
+.hero-slide img{
+  width:100%; height:100%;
+  object-fit:cover; object-position:var(--pos, 50% 50%);
+  transform:scale(var(--s, 1));
+  transform-origin:var(--origin, 50% 50%);
+  -webkit-user-drag:none; user-select:none;
+}
+.is-motion .hero-slide.is-active img{
+  animation:heroZoom 6.2s linear both;
+  animation-play-state:paused;
+}
+.is-motion .hero.is-run .hero-slide.is-active img{ animation-play-state:running; }
+.is-motion .hero-slide.is-leaving img{ transform:scale(calc(var(--s, 1) * 1.04)); }
+@keyframes heroZoom{
+  from{ transform:scale(var(--s, 1)); }
+  to  { transform:scale(calc(var(--s, 1) * 1.04)); }
+}
+.hero-cap{                                       /* 写真の名前（左上） */
+  position:absolute; left:var(--h-2); top:var(--v-1);
+  margin:0; padding:2px var(--h-2);
+  font-size:14px; font-weight:700; line-height:1.6; letter-spacing:.06em;
+  color:var(--title);
+  background:rgba(255,255,255,.9);
+  border-radius:999px;
+}
+.hero-ctrl{                                      /* 点と一時停止ボタン */
+  display:flex; align-items:center; justify-content:center; column-gap:var(--h-1);
+  margin-top:var(--v-1);
+}
+.hero-dots{ display:flex; }
+.hero-dot{
+  display:grid; place-items:center;
+  width:28px; height:28px; padding:0;
+  border:0; background:none; cursor:pointer;
+}
+.hero-dot::before{
+  content:""; width:8px; height:8px; border-radius:50%;
+  background:var(--title); opacity:.25;
+  transition:opacity .4s ease, transform .4s ease;
+}
+.hero-dot[aria-current="true"]::before{ opacity:1; transform:scale(1.3); }
+.hero-dot:focus-visible{ outline:2px solid var(--title); outline-offset:-3px; border-radius:50%; }
+.hero-toggle{ width:28px; height:28px; border-width:1.2px; }
+.hero-toggle svg{ width:14px; height:14px; }
+.hero-wrap + .container > .status:first-child{ margin-top:var(--v-2); }
+
+/* ============================================================
+   現在の診療状況（チェックオン連携の表示イメージ）
+   ============================================================ */
+.status{
+  position:relative;
+  margin-top: var(--v-3);
+  padding: var(--v-1) var(--h-3);
+  border:1px solid var(--status-line);
+  border-radius: var(--h-2);
+  text-align:center;
+  color:var(--title);
+}
+.status h2{ margin:0; font-size:17px; font-weight:700; letter-spacing:.1em; line-height:1.6; }
+.status-num{ margin:0; font-size:16px; letter-spacing:.1em; line-height:1.6; }
+.status-num b{
+  display:inline-block;
+  margin:0 var(--h-1) 0 var(--h-2);
+  font-family:var(--font-en); font-size:30px; font-weight:700;
+  color:var(--num-red); line-height:1.3; letter-spacing:0;
+  vertical-align:-3px;
+}
+.status-sample{
+  position:absolute; top: calc(var(--v-1) / 2); right: var(--h-2);
+  font-size:11px; color:#8F8A8A; letter-spacing:.06em; line-height:1.5;
+}
+
+/* ============================================================
+   診療時間
+   ・文字を大きく（時刻 13 → 15px、曜日 14 → 16px、記号も大きく）
+   ・見出しと表のあいだ、表の行の上下を詰めた
+   ============================================================ */
+#hours{ --ac: var(--ac-hours); margin-top: var(--v-5); }
+#hours .sec-head{ margin-bottom: calc(var(--v-1) / 2); }
+.hours{
+  width:100%;
+  border-collapse:separate; border-spacing:0;
+  table-layout:fixed;
+  text-align:center;
+  letter-spacing:0;
+}
+.hours .c-time{ width:105px; }              /* 105 = 7 × 15 */
+.hours thead th,
+.hours thead td{
+  padding: 2px 0;
+  border-bottom:1px solid var(--line);
+  font-size:16px; font-weight:700; line-height:1.9; color:var(--title);
+}
+.hours tbody th,
+.hours tbody td{
+  padding: var(--h-1) 0;
+  border-bottom:1px solid var(--line);
+  vertical-align:middle;
+}
+.hours tbody th{ font-weight:500; }
+.hours .slot{
+  display:block;
+  width:56px; margin:0 auto;                 /* 56 = 7 × 8 */
+  border-radius:6px;
+  background:var(--chip);
+  font-size:14px; line-height:22px; letter-spacing:.1em; color:var(--title);
+}
+.hours .time{ display:block; margin-top:2px; font-size:15px; line-height:1.5; letter-spacing:0; font-weight:700; }
+.hours thead th.is-today{
+  background:var(--mark); color:#fff;
+  border-radius:7px 7px 0 0;
+}
+.hours tbody td.is-today{ background:var(--beige); }
+
+.mk{ display:inline-block; vertical-align:middle; }
+.mk-circle{ width:14px; height:14px; border-radius:50%; background:var(--mark); }
+.mk-tri{ width:16px; height:14px; background:var(--tri); clip-path:polygon(50% 0, 100% 100%, 0 100%); }
+.mk-star{
+  width:18px; height:18px; background:var(--star);
+  clip-path:polygon(50% 0%, 61.8% 35%, 98% 35.4%, 69% 57.3%, 79.4% 91%, 50% 70.5%, 20.6% 91%, 31% 57.3%, 2% 35.4%, 38.2% 35%);
+}
+.mk-none{ width:12px; height:2px; background:#8A8080; }
+
+.legend{
+  display:flex; flex-wrap:wrap; column-gap: var(--h-3);
+  margin: var(--v-1) 0 0; padding:0; list-style:none;
+  font-size:15px; letter-spacing:.02em; line-height:1.7;
+}
+.legend li{ display:flex; align-items:center; column-gap: var(--h-1); }
+.legend .mk-star{ margin-top:-2px; }
+.closed{
+  margin: 0;
+  font-size:16px; font-weight:700; color:var(--red); letter-spacing:.06em;
+}
+
+/* ============================================================
+   2つの受付方法（診療時間のすぐ下。見てすぐ予約できるように）
+   ============================================================ */
+#reserve{ --ac: var(--ac-reserve); margin-top: var(--v-5); }
+.flow-bar{
+  position:relative;
+  display:flex;
+  height:33px;
+  border-radius:999px;
+  overflow:hidden;
+  color:#fff; font-size:15px; font-weight:700; letter-spacing:.12em;
+}
+.flow-bar span{ display:grid; place-items:center; }
+.flow-bar .seg-time{ flex:0 0 60%; background:var(--brown); }
+.flow-bar .seg-order{ flex:1; background:var(--orange); }
+.flow-bar::after{
+  content:""; position:absolute; inset:-1px;
+  background:#fff;
+  transform-origin:right center;
+  transform:scaleX(0);
+}
+.is-motion .flow:not(.is-in) .flow-bar::after{ transform:scaleX(1); }
+.is-motion .flow.is-in .flow-bar::after{ animation:wipe 1.1s cubic-bezier(.6,.1,.3,1) .2s both; }
+@keyframes wipe{ from{ transform:scaleX(1); } to{ transform:scaleX(0); } }
+
+.flow-scale{
+  position:relative;
+  margin-top: 4px;
+  font-size:14px; line-height:1.5; letter-spacing:.02em;
+}
+.flow-scale .at9{ position:absolute; left:60%; top:0; transform:translateX(-50%); white-space:nowrap; }
+
+.rsv{
+  display:flow-root;
+  margin-top: var(--v-1);
+  padding: var(--v-2) var(--h-3);
+  border-radius: var(--h-2);
+  background:var(--beige);
+}
+.flow + .rsv{ margin-top: var(--v-2); }
+.rsv--order{ background:var(--pink); }
+.rsv .anim{
+  float:right;
+  margin: calc(var(--v-1) * -1) calc(var(--h-1) * -1) 0 var(--h-1);
+  shape-outside:circle(36%);
+}
+.rsv .nw{ display:inline-block; }
+.rsv h3{
+  margin:0 0 2px;
+  font-size:21px; font-weight:700; color:var(--title);
+  letter-spacing:.1em; line-height:1.5;
+}
+.rsv--order h3{ color:var(--orange-ink); }
+.rsv-when{ margin:0; font-size:17px; font-weight:700; line-height:1.8; color:var(--title); }
+.rsv p{ margin:0; line-height:1.8; }
+.rsv-plus{
+  clear:both;
+  margin-top: var(--v-1) !important;
+  padding-top: var(--v-1);
+  background:radial-gradient(circle, var(--orange) .75px, transparent 1.1px) 0 0 / 4px 2px repeat-x;
+  font-size:15px;
+}
+.reserve-link{ display:inline-block; margin-top: var(--v-1); }
+
+/* ---- アクセス・駐車場へのカード（受付方法の下。色を分けて、受付のカードと続いて見えないように） ---- */
+.access-card{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  align-items:center; column-gap: var(--h-2);
+  margin-top: var(--v-4);
+  padding: var(--v-1) var(--h-3);
+  border-radius: var(--h-2);
+  background:var(--access-card);
+  color:var(--access-ink);
+  transition:filter .2s;
+}
+.access-card:hover{ filter:brightness(.97); }
+.access-card-label{ display:block; font-size:19px; font-weight:700; letter-spacing:.04em; line-height:1.5; white-space:nowrap; }
+.access-card-sub{ display:block; font-size:14px; line-height:1.6; color:var(--ink); letter-spacing:.02em; }
+.access-card .arrow{ width:21px; color:var(--access-ink); }
+.access-card .arrow svg{ display:block; width:100%; height:auto; }
+.access-card .anim{ width:77px; }
+
+/* アニメーションの場所 */
+.anim{ position:relative; width:91px; aspect-ratio:1; }
+.anim svg{ display:block; width:100%; height:100%; overflow:visible; }
+
+/* ============================================================
+   受付まわりのアニメーション（画面に見えている間、間をあけてくり返す）
+   ・修正要件「時間予約・順番受付の動きはいい。最初だけで終わるのでループできないか」への対応
+   ・画面の外に出ると止まる（.is-on が外れると一時停止）
+   ============================================================ */
+.is-motion .anim:not(.is-on) *{ animation-play-state:paused !important; }
+
+/* 車：走ってきて「P」の前に止まり、少し待ってから消えて、また走ってくる（4.4秒ごと） */
+.is-motion .anim-car:not(.is-in) .car{ opacity:0; transform:translateX(-44px); }
+.is-motion .anim-car.is-in .car{ animation:carLoop 4.4s cubic-bezier(.22,.68,.3,1) .2s infinite both; }
+@keyframes carLoop{
+  0%{ opacity:0; transform:translateX(-44px); }
+  12%{ opacity:1; }
+  34%{ transform:translateX(2px); }
+  42%{ transform:none; }
+  84%{ opacity:1; transform:none; }
+  100%{ opacity:0; transform:none; }
+}
+
+/* 時計：針がくるくる2周して「9時」で止まり、少し休んでまた回る（4.4秒ごと） */
+.hand{ transform-box:view-box; transform-origin:45.5px 45.5px; }
+.is-motion .anim-clock:not(.is-in) .hand-h{ transform:rotate(-60deg); }
+.is-motion .anim-clock.is-in .hand-m{ animation:handM 4.4s cubic-bezier(.45,.05,.3,1) .2s infinite both; }
+.is-motion .anim-clock.is-in .hand-h{ animation:handH 4.4s cubic-bezier(.45,.05,.3,1) .2s infinite both; }
+@keyframes handM{ 0%{ transform:rotate(-720deg); } 50%, 100%{ transform:none; } }
+@keyframes handH{ 0%{ transform:rotate(-60deg); } 50%, 100%{ transform:none; } }
+
+/* 順番待ち：先頭が抜けて1人ずつ前へ進み、うしろに1人加わる（つなぎ目が見えないので、そのままくり返せる） */
+.is-motion .anim-queue.is-in .q-line{ animation:qShift 2s ease-in-out .3s infinite both; }
+.is-motion .anim-queue.is-in .q-p{ animation:qHop 2s ease-in-out .3s infinite both; }
+.is-motion .anim-queue.is-in .q-a{ animation:qOut 2s ease .3s infinite both; }
+.is-motion .anim-queue.is-in .q-d{ animation:qIn 2s ease .3s infinite both; }
+.q-d{ opacity:0; }
+@keyframes qShift{ 0%,45%{ transform:none; } 80%,100%{ transform:translateX(-18px); } }
+@keyframes qHop{
+  0%,45%{ transform:none; } 54%{ transform:translateY(-3px); } 62%{ transform:none; }
+  71%{ transform:translateY(-3px); } 80%,100%{ transform:none; }
+}
+@keyframes qOut{ 0%,48%{ opacity:1; } 72%,100%{ opacity:0; } }
+@keyframes qIn{ 0%,50%{ opacity:0; } 80%,100%{ opacity:1; } }
+
+/* ============================================================
+   横に流れる列（当院のようす・おすすめ・できること）
+   ・ゆっくり自動で流れる。指でつかんで左右に動かすこともできる
+   ・指で触れている間、マウスを乗せている間、一時停止ボタンを押したとき、画面の外にあるときは止まる
+   ・動きを減らす設定のときは流れず、ふつうの横スクロールになる
+   ============================================================ */
+.marquee{ position:relative; }
+.mq-viewport{
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  scroll-padding-inline: var(--h-4);
+}
+.mq-viewport::-webkit-scrollbar{ display:none; }
+.mq-track{
+  display:flex; column-gap: var(--h-2);
+  width:max-content;
+  margin:0; padding: var(--v-1) var(--h-4);   /* 上下は影の分 */
+  list-style:none;
+}
+.mq-track > *{ flex:0 0 auto; scroll-snap-align:start; }
+.marquee.is-auto .mq-viewport{
+  overflow:hidden;
+  scroll-snap-type:none;
+  touch-action:pan-y;            /* 縦のスクロールはそのまま、横の動きはこちらで受け取る */
+  cursor:grab;
+}
+.marquee.is-auto .mq-track{ will-change:transform; user-select:none; -webkit-user-select:none; }
+.marquee.is-auto img{ -webkit-user-drag:none; pointer-events:none; }
+.marquee.is-dragging .mq-viewport{ cursor:grabbing; }
+
+/* 一時停止ボタン（WCAG 2.2.2：自動で動くものは止められるように） */
+.mq-toggle{
+  display:none;
+  flex:0 0 auto;
+  align-items:center; justify-content:center;
+  width:35px; height:35px; padding:0;
+  border:1.5px solid currentColor; border-radius:50%;
+  background:rgba(255,255,255,.75);
+  color:var(--title);
+  cursor:pointer;
+}
+.mq-toggle svg{ width:18px; height:18px; }
+.mq-toggle .lbl{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.mq-toggle .i-play{ display:none; }
+.mq-toggle[aria-pressed="true"] .i-play{ display:block; }
+.mq-toggle[aria-pressed="true"] .i-pause{ display:none; }
+.is-motion .mq-toggle{ display:inline-flex; }
+.is-reduced .mq-toggle{ display:none !important; }
+
+/* ============================================================
+   当院のようす（受付・アクセスのすぐ下。外観を上のほうで見せる）
+   ・現行サイトの「医院紹介」の大きい写真（約800 × 560px）を使う。v4 の 170 × 120px よりきれい
+   ・どの写真にも説明を付けた（鼻洗浄・ヘルストロンなど、名前だけではわからないため）
+   ・押すと大きな写真で見られる
+   ============================================================ */
+#facility{ --ac: var(--ac-fac); }
+.fac-item{ width:266px; }                         /* 266 = 7 × 38 */
+.fac-btn{
+  display:flex; flex-direction:column;
+  width:100%; height:100%;
+  padding:0; border:0;
+  border-radius: var(--h-2);
+  background:#fff;
+  text-align:left;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 6px 18px -12px rgba(97,55,55,.45);
+}
+.fac-ph{ display:block; aspect-ratio: 4 / 3; overflow:hidden; background:var(--beige); }
+.fac-ph img{ width:100%; height:100%; object-fit:cover; object-position:var(--pos, 50% 50%); }
+.fac-name{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: var(--v-1) var(--h-2) 0 var(--h-3);
+  font-size:18px; font-weight:700; color:var(--title); letter-spacing:.06em; line-height:1.5;
+}
+.fac-name::after{                                  /* 「大きく見られる」印 */
+  content:""; flex:0 0 auto;
+  width:22px; height:22px;
+  background:var(--mark);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 20 20M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 20 20M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.fac-txt{
+  flex:1;
+  padding: 4px var(--h-3) var(--v-2);
+  font-size:15px; line-height:1.7; letter-spacing:.02em;
+}
+
+/* ============================================================
+   当院のおすすめ（v4 の「ピックアップ」。誰が選んだのかわかりにくい、との意見で名前を変えた）
+   ・左へゆっくり流れる
+   ============================================================ */
+#osusume{ --ac: var(--ac-pick); }
+.pick{
+  display:flex; flex-direction:column;
+  width:273px;                                   /* 273 = 7 × 39（ラフのカード幅） */
+  border:1px solid var(--line-soft);
+  border-radius: var(--h-2);
+  background:#fff;
+  overflow:hidden;
+}
+.pick-img{
+  display:grid; place-items:center;
+  aspect-ratio: 273 / 150;
+  background:var(--bg);
+  color:var(--c);
+}
+.pick-img svg{ width:64%; height:auto; }
+.pick h3{
+  margin:0;
+  min-height:calc(1.55em * 2 + var(--v-1) * 2);
+  padding: var(--v-1) var(--h-3);
+  border-bottom:1px solid var(--line-soft);
+  font-size:19px; font-weight:700; color:var(--title);
+  letter-spacing:.06em; line-height:1.55;
+  display:flex; align-items:center;
+}
+.pick-txt{
+  flex:1;
+  margin:0;
+  padding: var(--v-1) var(--h-3);
+  font-size:15px; line-height:1.7;
+}
+.pick-more{ margin:0; padding: 0 var(--h-3) var(--v-1); text-align:right; font-size:16px; line-height:2.2; }
+.pick-more a{ color:var(--link); font-weight:700; }
+.pick-more a span:first-child{ text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:1px; }
+.pick-more a span + span{ margin-left: var(--h-1); }
+
+/* ============================================================
+   池田耳鼻科でできること
+   ・右へゆっくり流れる（おすすめとは逆向き）
+   ・カードを押すと、下にくわしい内容がうっすらと浮かび上がる
+   ============================================================ */
+#menu{ --ac: var(--ac-menu); }
+.menu-item{ width:224px; }                       /* 224 = 7 × 32 */
+.menu-card{
+  display:flex; flex-direction:column; align-items:center;
+  width:100%; height:100%;
+  padding: var(--v-2) var(--h-2) var(--v-1);
+  border:2px solid transparent;
+  border-radius: var(--h-3);
+  background:#fff;
+  text-align:center;
+  cursor:pointer;
+  transition:border-color .25s;
+}
+.menu-card.is-current{ border-color:var(--c); }
+.menu-icon{
+  display:grid; place-items:center;
+  width:77px; aspect-ratio:1;                    /* 77 = 7 × 11 */
+  border-radius:50%;
+  background:var(--bg); color:var(--c);
+}
+.menu-icon svg{ width:42px; height:42px; }
+.menu-card .ttl{
+  margin-top: var(--v-1);
+  font-size:19px; font-weight:700; color:var(--title);
+  letter-spacing:.06em; line-height:1.5;
+}
+.menu-card .items{
+  margin-top:4px;
+  font-size:14px; line-height:1.7; letter-spacing:.02em;
+}
+.menu-card .more{
+  display:inline-flex; align-items:center; column-gap:4px;
+  margin-top: var(--v-1);
+  padding:0 var(--h-2);
+  border-radius:999px;
+  background:var(--bg); color:var(--title);
+  font-size:14px; font-weight:700; line-height:2;
+}
+
+/* くわしい内容（押したカードの内容が、うっすらと浮かび上がる） */
+.menu-detail{
+  position:relative;
+  margin-top: var(--v-2);
+  padding: var(--v-2) var(--h-3);
+  border-radius: var(--h-3);
+  background:#fff;
+}
+.menu-detail[hidden]{ display:none; }
+.md-close{
+  position:absolute; top: var(--h-1); right: var(--h-1);
+  width:42px; height:42px; padding:0; border:0; border-radius:50%;
+  background:none; color:var(--title); cursor:pointer;
+}
+.md-close svg{ width:20px; height:20px; margin:auto; }
+.md h3{ margin:0 var(--h-6) 0 0; font-size:20px; font-weight:700; color:var(--title); line-height:1.5; letter-spacing:.06em; }
+.md-lead{ margin: 4px 0 0; font-size:15px; line-height:1.7; }
+.md-list{ margin: var(--v-1) 0 0; padding:0; list-style:none; }
+.md-list li{
+  position:relative;
+  padding: 4px 0 4px var(--h-3);
+  border-bottom:1px dashed var(--line-soft);
+  line-height:1.7;
+}
+.md-list li::before{
+  content:""; position:absolute; left:2px; top:.95em;
+  width:8px; height:8px; border-radius:50%; background:var(--c, var(--ac-menu));
+}
+.md-link{ display:inline-block; margin-top: var(--v-1); font-weight:700; }
+/* うっすらと浮かび上がる（1行ずつ少しずらして） */
+.is-motion .md .fx{ opacity:0; animation:rise .9s ease forwards; animation-delay:calc(var(--i, 0) * .08s); }
+@keyframes rise{ from{ opacity:0; transform:translateY(7px); filter:blur(2px); } to{ opacity:1; transform:none; filter:none; } }
+
+/* ============================================================
+   主な診療料金の目安（3割負担・1割負担）
+   ============================================================ */
+#price{ --ac: var(--ac-price); }
+.price-table{
+  width:100%;
+  margin-top: var(--v-1);
+  border-collapse:separate; border-spacing:0;
+  table-layout:fixed;
+  font-size:15px; line-height:1.6;
+}
+.price-table col.c-item{ width:46%; }
+.price-table thead th{
+  padding: 4px var(--h-1);
+  background:#F3EEF9;
+  color:var(--title); font-size:14px; font-weight:700; text-align:center;
+}
+.price-table thead th:first-child{ border-radius: var(--h-1) 0 0 var(--h-1); text-align:left; padding-left: var(--h-2); }
+.price-table thead th:last-child{ border-radius: 0 var(--h-1) var(--h-1) 0; }
+.price-table tbody th,
+.price-table tbody td{
+  padding: var(--v-1) var(--h-1);
+  border-bottom:1px solid var(--line-soft);
+}
+.price-table tbody th{ padding-left: var(--h-2); text-align:left; font-weight:700; color:var(--title); }
+.price-table tbody td{ text-align:right; font-family:var(--font-en), var(--font); font-weight:700; letter-spacing:.02em; }
+.price-table tbody td.self{ text-align:center; }
+.price-menu{                                     /* 美容注射：金額はメニュー表で */
+  font-family:var(--font); font-size:15px; color:var(--link);
+  text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:1px;
+}
+.price-table small{ display:block; font-family:var(--font); font-size:13px; font-weight:500; color:var(--ink); letter-spacing:0; }
+.tbd{ color:#9A8F8F; }
+.nw{ display:inline-block; }
+.price-note{ margin: var(--v-1) 0 0; font-size:14px; line-height:1.7; }
+.btn-line{
+  display:flex; align-items:center; justify-content:center; column-gap: var(--h-1);
+  margin-top: var(--v-2);
+  min-height: var(--v-5);
+  border:1.5px solid var(--title); border-radius:999px;
+  color:var(--title); font-weight:700; letter-spacing:.08em;
+}
+.btn-line small{ font-size:13px; font-weight:500; }
+
+/* ============================================================
+   いけぞうチャンネル（YouTube）
+   ・A案は縦に並べる（ショート動画を2列）
+   ・押すとページの中で再生する（現行サイトと同じ）
+   ============================================================ */
+#youtube{ --ac: var(--ac-yt); }
+#youtube .h2 svg{ width:28px; height:20px; color:#FF0033; }
+#youtube .h2::before{ display:none; }
+.yt-grid{
+  display:grid; grid-template-columns:1fr 1fr;
+  gap: var(--v-2) var(--h-2);
+  margin:0; padding:0; list-style:none;
+}
+.yt-btn{
+  display:block; width:100%;
+  padding:0; border:0; background:none;
+  text-align:left; cursor:pointer;
+}
+.yt-thumb{
+  position:relative;
+  display:block;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--h-2);
+  overflow:hidden;
+  background:#E9E2D6;
+}
+.yt-thumb img{ width:100%; height:100%; object-fit:cover; }
+.yt-grid .yt-thumb img{ transform:scale(1.12); }
+.yt-play{
+  position:absolute; left:50%; top:50%;
+  width:49px; height:35px;
+  margin:-17px 0 0 -24px;
+  border-radius:10px;
+  background:rgba(255,0,51,.92);
+  display:grid; place-items:center;
+}
+.yt-play::before{ content:""; width:0; height:0; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; margin-left:3px; }
+.yt-ttl{
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3;
+  overflow:hidden;
+  margin-top: var(--h-1);
+  font-size:14px; line-height:1.6; letter-spacing:.02em; color:var(--title);
+}
+.yt-list{ display:grid; row-gap: var(--v-1); margin: var(--v-2) 0 0; padding:0; list-style:none; }
+.yt-list .yt-btn{ display:grid; grid-template-columns:140px 1fr; column-gap: var(--h-2); align-items:center; }
+.yt-list .yt-thumb{ aspect-ratio:16 / 9; border-radius: var(--h-1); }
+.yt-list .yt-play{ width:35px; height:25px; margin:-12px 0 0 -17px; border-radius:7px; }
+.yt-list .yt-play::before{ border-width:6px 0 6px 10px; }
+.yt-list .yt-ttl{ margin:0; }
+.btn-yt{
+  display:flex; align-items:center; justify-content:center; column-gap: var(--h-1);
+  margin-top: var(--v-3);
+  min-height: var(--v-5);
+  border-radius:999px;
+  background:#fff; color:var(--title);
+  font-weight:700; letter-spacing:.06em;
+  box-shadow:0 4px 14px -8px rgba(97,55,55,.5);
+}
+.btn-yt svg{ width:24px; height:18px; color:#FF0033; }
+
+/* ============================================================
+   お知らせ
+   ・「詳細（PDF）」の行をやめ、文章そのものを押せるようにした
+   ・医療機関として必ず載せるもの（発熱外来・施設基準などの告知事項）は、枠で囲んで別に置く
+   ============================================================ */
+#news{ --ac: var(--ac-news); }
+.news{ margin: var(--v-1) 0 0; padding:0; list-style:none; border-top:1px solid var(--line-soft); }
+.news a{
+  display:grid; grid-template-columns:1fr auto; align-items:center; column-gap: var(--h-2);
+  padding: var(--h-2) 0;
+  border-bottom:1px solid var(--line-soft);
+  line-height:1.65;
+  transition:background .2s;
+}
+.news a:hover{ background:#FBF6F2; }
+.news-ttl{ display:block; }
+.news-tag{
+  display:inline-block; margin-right: var(--h-1);
+  padding:0 6px; border-radius:4px;
+  background:var(--beige); color:var(--title);
+  font-size:12px; font-weight:700; line-height:1.7; letter-spacing:.04em; vertical-align:2px;
+}
+.news .chev{ width:9px; height:9px; border-top:2px solid var(--mark); border-right:2px solid var(--mark); transform:rotate(45deg); margin-right:4px; }
+
+.notice{
+  margin-top: var(--v-3);
+  padding: var(--v-2) var(--h-3);
+  border:2px solid var(--beige);
+  border-radius: var(--h-2);
+}
+.notice h3{
+  display:flex; align-items:center; column-gap: var(--h-1);
+  margin:0;
+  font-size:17px; font-weight:700; color:var(--title); line-height:1.5; letter-spacing:.06em;
+}
+.notice h3 svg{ width:22px; height:22px; color:var(--mark); }
+.notice-fever{ margin: var(--v-1) 0 0; line-height:1.75; }
+.notice-fever b{ display:block; color:var(--title); }
+.notice-link{
+  display:flex; align-items:center; justify-content:space-between; column-gap: var(--h-2);
+  margin-top: var(--v-1);
+  padding: var(--h-2) var(--h-3);
+  border-radius: var(--h-1);
+  background:var(--beige);
+  color:var(--title); font-weight:700; line-height:1.6;
+}
+.notice-link small{ display:block; font-size:13px; font-weight:500; color:var(--ink); }
+
+/* ============================================================
+   アクセス
+   ============================================================ */
+#access{ --ac: var(--ac-access); }
+.map{
+  margin-top: var(--v-1);
+  aspect-ratio: 14 / 10;
+  border-radius: var(--h-3);
+  overflow:hidden;
+  background:var(--line-soft);
+}
+.map iframe{ display:block; width:100%; height:100%; border:0; }
+.access-info{ margin: var(--v-1) 0 0; }
+.access-info div{
+  display:grid; grid-template-columns:77px 1fr;   /* 77 = 7 × 11 */
+  column-gap: var(--h-1);
+  align-items:center;
+  padding-block: var(--h-2);
+  border-bottom:1px solid rgba(97,55,55,.15);
+  line-height:1.6;
+}
+.access-info dt{ color:var(--title); font-weight:700; letter-spacing:.08em; }
+.access-info dd{ margin:0; }
+.access-info .tel{ font-family:var(--font-en); font-weight:700; font-size:18px; letter-spacing:.04em; color:var(--title); }
+
+/* ============================================================
+   フッター
+   ============================================================ */
+.footer{
+  margin-top: var(--v-6);
+  padding: var(--v-5) 0 calc(var(--v-8) + env(safe-area-inset-bottom));   /* 下部の固定バー＋いけぞうの分 */
+  background:var(--beige);
+  border-radius: var(--h-4) var(--h-4) 0 0;
+  text-align:center;
+}
+.motto{
+  display:flex; flex-direction:row-reverse; justify-content:center; align-items:flex-start;
+  column-gap: var(--h-3);
+  margin:0;
+  font-size:20px; color:var(--title);
+  letter-spacing:.34em; line-height:1.6;
+}
+.motto span{ writing-mode:vertical-rl; }
+.motto span + span{ padding-top:4em; }
+.footer-brand{ margin-top: var(--v-6); }
+.footer-brand img{ width:min(294px, 100%); margin-inline:auto; mix-blend-mode:multiply; }
+.footer-addr{ margin: var(--v-2) 0 0; font-size:15px; line-height:1.6; }
+.footer-tel{
+  margin: var(--v-1) 0 0;
+  font-family:var(--font-en); font-size:26px; font-weight:700; letter-spacing:.04em; line-height:1.3;
+}
+.footer-tel a{ color:var(--title); }
+.footer-closed{ margin: var(--v-1) 0 0; font-size:15px; }
+.footer-links{ margin: var(--v-2) 0 0; padding:0; list-style:none; font-size:14px; }
+.footer-links a{ color:var(--title); text-decoration:underline; text-underline-offset:.25em; }
+.sns{
+  display:flex; justify-content:center; column-gap: var(--h-3);
+  margin: var(--v-3) 0 0; padding:0; list-style:none;
+}
+.sns a{
+  display:grid; place-items:center;
+  width:42px; height:42px; border-radius:50%;
+  background:#fff; color:var(--title);
+  transition:background .2s, color .2s;
+}
+.sns a:hover{ color:#fff; }
+.sns svg{ width:19px; height:19px; }
+.sns .is-youtube:hover{ background:#FF0033; }
+.sns .is-instagram:hover{ background:#D62976; }
+.sns .is-facebook:hover{ background:#1877F2; }
+.copyright{ margin: var(--v-3) 0 0; font-family:var(--font-en); font-size:12px; letter-spacing:.06em; line-height:1.5; }
+
+/* ============================================================
+   下部の固定バー（Web問診／Web受付）＋いけぞう（v4 と同じ）
+   ============================================================ */
+.mobile-bar{
+  display:grid; grid-template-columns:1fr 1fr;
+  position:fixed; inset:auto 0 0 0; z-index:300;
+  padding-bottom: env(safe-area-inset-bottom);
+  background:#fff;
+}
+.mobile-bar a{
+  display:flex; align-items:center; justify-content:center; column-gap: var(--h-1);
+  padding-block: var(--v-1);
+  font-size:16px; font-weight:700; letter-spacing:.06em; line-height:1.5;
+  color:#fff;
+}
+.mobile-bar a svg{ width:19px; height:19px; }
+.mobile-bar .is-monshin{ background:var(--monshin); }
+.mobile-bar .is-web{ background:var(--web); }
+
+.walker{
+  position:absolute; left:0; right:0; bottom:100%;
+  height: var(--v-4);
+  pointer-events:none;
+  transition:opacity .5s, visibility .5s;
+}
+html.op .walker{ opacity:0; visibility:hidden; }
+.walker-x{
+  position:absolute; left:0; bottom:0;
+  height:100%; aspect-ratio:1244 / 1020;
+  will-change:transform;
+}
+.walker-dir{ position:relative; height:100%; transform:scaleX(-1); transition:transform .35s cubic-bezier(.3,1.4,.5,1); }
+.walker-dir.is-left{ transform:none; }
+.walker-step, .walker-jump{ height:100%; transform-origin:50% 100%; }
+.walker-body{ display:block; width:100%; height:100%; overflow:visible; }
+.walker-heart{ position:absolute; left:4px; top:-15px; width:14px; opacity:0; }
+.walker-x.is-happy .walker-jump{ animation:ikeHop .9s ease-out both; }
+.walker-x.is-happy .walker-heart{ animation:ikeHeart 1.1s ease-out both; }
+@keyframes ikeHop{
+  0%{ transform:none; }
+  10%{ transform:scale(1.12, .86); }
+  28%{ transform:translateY(-18px) scale(.94, 1.08) rotate(-8deg); }
+  44%{ transform:scale(1.1, .9); }
+  58%{ transform:translateY(-11px) scale(.96, 1.05) rotate(6deg); }
+  74%{ transform:scale(1.05, .95); }
+  86%, 100%{ transform:none; }
+}
+@keyframes ikeHeart{
+  0%, 15%{ opacity:0; transform:translateY(4px) scale(.4); }
+  35%{ opacity:1; transform:translateY(-6px) scale(1.1); }
+  70%{ opacity:1; transform:translateY(-12px) scale(1); }
+  100%{ opacity:0; transform:translateY(-18px) scale(.9); }
+}
+
+/* ============================================================
+   下から出てくる小窓（写真を大きく見る・動画の再生）
+   ============================================================ */
+.sheet{
+  width:100%; max-width:100%;
+  max-height:100%;
+  margin:auto 0 0;
+  padding:0; border:0;
+  background:transparent;
+  overflow:visible;
+}
+.sheet::backdrop{ background:rgba(40,28,28,.55); }
+.sheet-inner{
+  position:relative;
+  max-width: calc(var(--container) + var(--h-4) * 2);
+  max-height:92vh;
+  margin:0 auto;
+  padding: var(--v-4) var(--h-4) calc(var(--v-3) + env(safe-area-inset-bottom));
+  border-radius: var(--h-4) var(--h-4) 0 0;
+  background:#fff;
+  overflow-y:auto;
+  transform:translateY(100%);
+  transition:transform .35s cubic-bezier(.2,.8,.3,1);
+}
+.sheet.is-shown .sheet-inner{ transform:none; }
+.sheet-close{
+  position:absolute; top: var(--h-1); right: var(--h-1);
+  width:44px; height:44px; padding:0; border:0; border-radius:50%;
+  background:var(--beige); color:var(--title); cursor:pointer;
+}
+.sheet-close svg{ width:20px; height:20px; margin:auto; display:block; }
+.sheet-photo{ border-radius: var(--h-2); overflow:hidden; background:var(--beige); }
+.sheet-photo img{ width:100%; max-height:62vh; object-fit:contain; background:#F7F3EF; }
+.sheet h3{ margin: var(--v-1) 0 0; font-size:20px; font-weight:700; color:var(--title); line-height:1.5; letter-spacing:.06em; }
+.sheet p{ margin: 4px 0 0; line-height:1.75; }
+.player{ position:relative; margin-inline:auto; border-radius: var(--h-2); overflow:hidden; background:#000; }
+.player iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.player.is-short{ aspect-ratio:9 / 16; width:min(100%, 62vh * 9 / 16); }
+.player.is-wide{ aspect-ratio:16 / 9; width:100%; }
+.sheet .u-link{ display:inline-block; margin-top: var(--v-1); font-weight:700; }
+
+/* ============================================================
+   動きを減らす設定：すべて最初から完成した状態で見せる
+   ============================================================ */
+.is-reduced *, .is-reduced *::before, .is-reduced *::after{ animation:none !important; transition:none !important; }
+
+/* ============================================================
+   v6 デザイン案1（iPhone 18 Pro - 3.png）
+   ・ここから下が、A案の見た目をデザイン案に合わせる上書き
+   ・余白は A案と同じく、縦は11の倍数、横は7の倍数
+   ============================================================ */
+:root{
+  --ink:       #555555;   /* 本文（デザイン案の色） */
+  --link:      #5CB5BA;   /* リンク（デザイン案の色。白地では少し薄い） */
+  --red:       #EE5938;   /* 休診日 */
+  --chip:      #D2EBEE;   /* 午前・午後、お知らせの印、詳しく見る */
+  --orange-ink:#E37437;   /* 順番受付の見出し */
+  --line-soft: #D9D9D9;   /* 区切り線 */
+  --stitch:    #C7C0C0;   /* 帯の内側の点線 */
+
+  /* 帯の色（デザイン案） */
+  --band-menu:  #D2EBEE;  /* できること */
+  --band-fac:   #F1E2D4;  /* 当院のようす */
+  --band-yt:    #F4F1CA;  /* いけぞうチャンネル */
+  --band-access:#F5E8E6;  /* アクセス */
+  --access-card:#D2EBEE;  /* アクセス・駐車場へのカード */
+  --price-head: #EED6D2;  /* 料金表の見出しの行 */
+  --access-line:#E9CECE;  /* アクセスの区切り線 */
+}
+
+/* 文字の大きさはデザイン案に合わせる：本文 15px、補足 13px、見出し 19px（すべて太さ 500） */
+body{ font-size:15px; letter-spacing:.06em; line-height:1.6; }
+
+/* 左右の余白は 42px（デザイン案は約45px）。390px未満は 28px */
+.container{ width:min(100% - var(--h-6) * 2, var(--container)); }
+@media (max-width: 389px){
+  .container{ width:min(100% - var(--h-4) * 2, var(--container)); }
+}
+
+/* ---- 見出し：前の色の印をなくし、太さは 500 ---- */
+.h2{ font-size:19px; font-weight:500; letter-spacing:.05em; }
+.h2::before{ display:none; }
+.sec-head{ margin-bottom: var(--v-1); }
+
+/* ---- ブロックの間 ---- */
+.blk{ margin-top: var(--v-5); }
+
+/* ---- 色の帯：画面の幅いっぱい、内側に縫い目のような点線 ---- */
+.band{
+  position:relative;
+  padding-block: var(--v-4);
+  border-radius: var(--h-4);
+}
+.band::before{
+  content:""; position:absolute; inset:6px;
+  border:2px dashed var(--stitch);
+  border-radius: calc(var(--h-4) - 6px);
+  pointer-events:none;
+}
+/* 横に流れる列は、点線の内側だけに見せる */
+.band .mq-viewport{ margin-inline:9px; }
+
+/* ============================================================
+   ヘッダー：電話の丸ボタン＋ハンバーガー
+   ============================================================ */
+.header-inner{ padding-block: var(--v-1); }
+.brand img{ width:203px; }                       /* 203 = 7 × 29（デザイン案の大きさ） */
+.head-r{ display:flex; align-items:center; column-gap: var(--h-2); }
+.head-tel{
+  display:grid; place-items:center;
+  width:35px; height:35px; border-radius:50%;    /* 35 = 7 × 5 */
+  background:var(--beige); color:var(--title);
+}
+.head-tel svg{ width:19px; height:19px; }
+.nav-toggle span:nth-child(1){ top:8px; }
+.nav-toggle span:nth-child(3){ top:32px; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(12px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-12px) rotate(-45deg); }
+@media (max-width: 374px){
+  .brand img{ width:182px; }
+  .head-r{ column-gap: var(--h-1); }
+}
+
+/* ============================================================
+   メインビジュアル：画面の幅いっぱい（デザイン案は 402 × 150px）
+   ・切り替えのボタンは置かない（12月22日）
+   ============================================================ */
+.hero-wrap{ position:relative; max-width: var(--wide); margin-inline:auto; }
+.hero{ aspect-ratio: 2.68; }
+.hero-wrap + .container > .status:first-child{ margin-top: var(--v-3); }
+
+/* ============================================================
+   現在の診療状況
+   ============================================================ */
+.status{ padding: var(--v-1) var(--h-3); }
+.status h2{ font-size:15px; font-weight:500; letter-spacing:.07em; }
+.status-num{ font-size:14px; }
+.status-num b{ font-weight:600; }
+
+/* ============================================================
+   診療時間
+   ============================================================ */
+#hours{ margin-top: var(--v-5); }
+#hours .sec-head{ margin-bottom: var(--v-1); }
+.hours .c-time{ width:98px; }                    /* 98 = 7 × 14 */
+.hours thead th,
+.hours thead td{ font-size:15px; font-weight:500; color:var(--ink); line-height:2.2; }
+.hours thead th.is-today{ color:#fff; }
+.hours tbody th,
+.hours tbody td{ padding: var(--h-1) 0; }
+.hours .slot{ width:63px; font-size:13px; line-height:22px; color:var(--ink); }   /* 63 = 7 × 9 */
+.hours .time{ margin-top:4px; font-size:13px; font-weight:500; letter-spacing:.02em; color:var(--ink); }
+.mk-circle{ width:12px; height:12px; }
+.mk-tri{ width:13px; height:11px; }
+.mk-star{ width:15px; height:15px; }
+.legend{ margin-top: var(--v-1); font-size:15px; letter-spacing:.04em; }   /* デザイン案は 13px。読みやすいよう本文と同じ大きさに（12月21日） */
+.legend .mk-tri{ width:15px; height:13px; }
+.legend .mk-star{ width:17px; height:17px; }
+.closed{ margin-top:2px; font-size:13px; font-weight:500; letter-spacing:.07em; }
+
+/* ============================================================
+   2つの受付方法
+   ============================================================ */
+#reserve{ margin-top: var(--v-5); }
+.flow-bar{ font-size:14px; font-weight:500; }
+.flow-scale{ font-size:12px; color:var(--ink); }
+.flow + .rsv{ margin-top: var(--v-2); }
+.rsv + .rsv{ margin-top: var(--v-3); }
+.rsv{ border-radius: var(--h-1); }
+.rsv h3{ margin-bottom: var(--v-2); font-size:19px; font-weight:500; letter-spacing:.05em; }
+.rsv-when{ font-size:15px; font-weight:500; color:var(--ink); line-height:2.13; }
+.rsv p{ line-height:2.13; }
+.rsv-plus{ margin-top: var(--v-2) !important; padding-top: var(--v-2); font-size:13px; letter-spacing:.08em; }
+.reserve-link{ margin-top: var(--v-2); }
+.u-link{ font-weight:500; }
+
+/* ---- アクセス・駐車場へのカード ---- */
+.access-card{
+  grid-template-columns:1fr 91px auto;
+  column-gap: var(--h-1);
+  margin-top: var(--v-4);
+  padding: calc(var(--v-1) - 2px) var(--h-2);
+  border-radius: var(--h-1);
+  color:var(--ink);
+}
+.access-card-label{ font-size:19px; font-weight:500; letter-spacing:.05em; }
+.access-card .anim{ width:91px; }
+.access-card .arrow{ width:16px; color:var(--mark); }
+@media (max-width: 401px){                       /* 390px 幅でも「アクセス・駐車場」が1行に収まるように */
+  .access-card{ grid-template-columns:1fr 77px auto; }
+  .access-card .anim{ width:77px; }
+  .access-card-label{ font-size:17px; }
+}
+
+/* ============================================================
+   当院のおすすめ：カードを真ん中に
+   ============================================================ */
+#osusume .mq-track,
+#facility .mq-track{ column-gap: var(--h-3); padding-inline:calc((100% - 273px) / 2); }
+.pick{ border-color:var(--line-soft); border-radius: var(--h-1); }
+.pick-img{ aspect-ratio: 273 / 158; }
+.pick h3{ padding: var(--v-1) var(--h-3); border-color:var(--line-soft); font-size:19px; font-weight:500; letter-spacing:.05em; line-height:1.55; }
+.pick-txt{ padding: var(--v-2) var(--h-3); font-size:15px; letter-spacing:.06em; line-height:1.55; }
+.pick-more{
+  padding: var(--v-1) var(--h-3);
+  border-top:1px solid var(--line-soft);
+  font-size:15px; line-height:1.8;
+}
+.pick-more a{ font-weight:500; }
+.news a{ letter-spacing:.06em; }
+
+/* ============================================================
+   池田耳鼻科でできること：白いカードを列の幅いっぱいに
+   ============================================================ */
+#menu .mq-track{
+  --card: min(311px, 100vw - var(--h-6) * 2);
+  column-gap: var(--h-3);
+  padding-inline:calc((100% - var(--card)) / 2);
+}
+#menu .menu-item{ width:var(--card); }
+.menu-card{ padding: var(--v-3) var(--h-3); border-radius: var(--h-2); }
+.menu-icon{ width:91px; }                        /* 91 = 7 × 13 */
+.menu-icon svg{ width:49px; height:49px; }
+.menu-card .ttl{ margin-top: var(--v-2); font-size:19px; font-weight:500; letter-spacing:.05em; }
+.menu-card .items{ margin-top: var(--v-1); font-size:13px; line-height:1.55; letter-spacing:.07em; color:var(--ink); }
+.menu-card .more{
+  min-width:126px; justify-content:center;      /* 126 = 7 × 18 */
+  margin-top: var(--v-2);
+  padding:0 var(--h-3);
+  border-radius:6px;
+  background:var(--chip); color:var(--ink);
+  font-size:14px; font-weight:500; line-height:29px; letter-spacing:.1em;
+}
+.menu-detail{ border-radius: var(--h-2); }
+
+/* ============================================================
+   主な診療料金の目安
+   ============================================================ */
+.price-table{ font-size:15px; line-height:1.6; letter-spacing:.06em; }
+.price-table thead th{
+  padding: 2px var(--h-1);
+  background:var(--price-head);
+  color:var(--ink); font-size:13px; font-weight:500; line-height:25px;
+}
+.price-table thead th:first-child{ text-align:center; padding-left: var(--h-1); }
+.price-table tbody th,
+.price-table tbody td{ padding: var(--h-2) var(--h-1); border-bottom-color:var(--line-soft); }
+.price-table tbody th{ padding-left: var(--h-2); font-weight:500; color:var(--ink); }
+.price-table tbody td{ text-align:center; font-family:var(--font); font-weight:500; letter-spacing:0; }
+.price-table small{ font-size:13px; }
+.price-menu{ font-size:15px; text-decoration:none; }
+.tbd{ color:var(--ink); }
+.price-note{ margin-top: var(--v-2); font-size:13px; line-height:1.55; letter-spacing:.07em; }
+
+/* ============================================================
+   当院のようす：写真のカードを真ん中に
+   ============================================================ */
+.fac-item{ width:273px; }                        /* 273 = 7 × 39 */
+.fac-btn{ border-radius: var(--h-2); box-shadow:none; }
+.fac-ph{ aspect-ratio: 273 / 192; }
+.fac-name{
+  position:relative; justify-content:center;
+  min-height:58px;
+  padding: var(--v-1) var(--h-8);
+  border-bottom:1px solid var(--line-soft);
+  font-size:16px; font-weight:500; letter-spacing:.06em;
+}
+.fac-name::after{                                  /* 拡大の印（丸の中に虫めがね） */
+  position:absolute; right: var(--h-2); top:50%;
+  width:35px; height:35px; margin-top:-17.5px;
+  border-radius:50%;
+  -webkit-mask:none; mask:none;
+  background:var(--beige) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23613737' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 20 20M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E") center / 19px no-repeat;
+}
+.fac-txt{
+  display:flex; align-items:center; justify-content:center;
+  min-height:95px;
+  padding: var(--v-2) var(--h-3);
+  font-size:13px; line-height:1.6; letter-spacing:.07em; text-align:center;
+}
+
+/* ============================================================
+   いけぞうチャンネル
+   ============================================================ */
+#youtube .h2 svg{ display:none; }
+.yt-grid{ column-gap: var(--h-6); row-gap: var(--v-2); }
+.yt-thumb{ aspect-ratio: 9 / 16; border-radius:0; background:#E7E2C3; }
+.yt-grid .yt-thumb img{ transform:none; }
+.yt-ttl{ margin-top: var(--v-1); font-size:13px; line-height:1.55; letter-spacing:.06em; }
+.yt-list{ margin-top: var(--v-3); row-gap: var(--v-1); }
+.yt-list .yt-btn{ grid-template-columns:131px 1fr; column-gap: var(--h-3); align-items:start; }
+.yt-list .yt-thumb{ border-radius:0; }
+.yt-list .yt-ttl{ margin-top:2px; }
+.btn-yt{
+  margin-top: var(--v-3);
+  min-height: var(--v-4);
+  font-weight:500;
+  box-shadow:none;
+}
+.btn-yt svg{ width:28px; height:20px; }
+
+/* ============================================================
+   お知らせ：印を左の列に、題名を右の列に
+   ============================================================ */
+.news{ margin-top: var(--v-1); border-top-color:var(--line-soft); }
+.news a{
+  grid-template-columns:63px 1fr;                /* 63 = 7 × 9 */
+  align-items:start; column-gap: var(--h-3);
+  padding: var(--h-2) 0;
+  border-bottom-color:var(--line-soft);
+  line-height:1.45;
+}
+.news a:hover{ background:#F7FBFB; }
+.news-tag{
+  display:block; margin:0;
+  padding:0; border-radius:6px;
+  background:var(--chip); color:var(--ink);
+  font-family:var(--font-en), var(--font); font-size:12px; font-weight:600; line-height:23px; text-align:center; letter-spacing:.02em;
+}
+.news-ttl{ padding-top:1px; }
+
+/* 発熱外来（医療機関として必ず載せるもの）
+   ・診療状況と同じ線・角丸の枠に、題名・本文・告知事項（PDF）のカードをまとめる（12月21日・その3） */
+.notice{
+  margin-top: var(--v-4);
+  padding: var(--v-2) var(--h-4) calc(var(--v-1) * 2.5);
+  border:1px solid var(--status-line);
+  border-radius: var(--h-2);
+}
+.notice h3.notice-ttl{
+  display:block;
+  margin:0;
+  font-size:15px; font-weight:500; color:var(--title); letter-spacing:.06em; line-height:1.6;
+}
+.notice-fever{
+  margin: var(--v-2) 0 0;
+  padding-right: var(--h-1);                     /* 1行17文字（画像と同じ折り返し） */
+  font-size:14px; color:var(--title); letter-spacing:.01em; line-height:1.43;
+  word-break:normal;                              /* 文節ではなく文字で折り返し、3行に収める */
+}
+/* 告知事項（PDF）のカード：枠の中の真ん中に */
+.notice-link{
+  width:min(100%, 245px);                        /* 245 = 7 × 35 */
+  margin: calc(var(--v-1) * 1.5) auto 0;
+  padding: calc(var(--v-1) * 1.5) var(--h-3) var(--h-2);
+  border-radius: var(--h-1);
+  color:var(--ink); font-weight:500; line-height:1.55;
+}
+.notice-link small{ margin-top: var(--v-1); font-size:12px; }
+.notice-arrow{ color:var(--mark); font-size:17px; }
+
+/* ============================================================
+   アクセス
+   ============================================================ */
+.map{ margin-top: var(--v-1); aspect-ratio: 3 / 2; border-radius: var(--h-3); }
+.access-info{ margin-top:0; }
+.access-info div{
+  grid-template-columns:84px 1fr;                /* 84 = 7 × 12 */
+  padding-block: calc(var(--v-1) * 1.5);
+  border-bottom-color:var(--access-line);
+}
+.access-info dt{ font-weight:500; letter-spacing:.06em; }
+.access-info .tel{ font-family:var(--font); font-size:15px; font-weight:500; color:var(--ink); letter-spacing:.04em; }
+
+/* ============================================================
+   フッター
+   ============================================================ */
+.footer{ margin-top: var(--v-5); }
+.motto{ font-size:22px; letter-spacing:.2em; column-gap: var(--h-2); }
+.motto span + span{ padding-top:3.6em; }
+.footer-addr{ margin-top: var(--v-2); font-size:15px; line-height:1.55; letter-spacing:.1em; }
+.footer-tel{ margin-top: var(--v-2); font-weight:600; }
+.footer-closed{ margin-top: var(--v-1); font-size:15px; }
+.sns{ margin-top: var(--v-4); }
+.copyright{ color:var(--ink); }
+
+/* ---- 一時停止ボタン：見出しの行が高くならないよう小さめに（デザイン案にはないが、自動で流れるので必要） ---- */
+.mq-toggle{ width:29px; height:29px; border-width:1.2px; }
+.mq-toggle svg{ width:15px; height:15px; }
+
+/* ---- 動画の題名は2行まで ---- */
+.yt-ttl{ -webkit-line-clamp:2; }
+
+/* ---- 電話番号の数字は英字の書体で ---- */
+.access-info .tel{ font-family:var(--font-en), var(--font); }
+
+/* ---- 動きを減らす設定のとき（横に流れず、指で動かす）：カードが真ん中で止まるように ---- */
+.marquee:not(.is-auto) .mq-track > *{ scroll-snap-align:center; }
+
+/* ============================================================
+   v6b デザイン案2（iPhone 18 Pro - 4.png）
+   ・ここから下が、デザイン案1の見た目をデザイン案2に合わせる上書き
+   ・書体は Kiwi Maru。配色は青が中心。帯は上下がふくらんだ形
+   ・余白は案1と同じく、縦は11の倍数、横は7の倍数
+   ============================================================ */
+:root{
+  --head:      #366CAE;   /* 見出し・コピー・電話番号 */
+  --title:     #613737;   /* 診療状況・症状の名前・写真の名前など（案1と同じこげ茶） */
+  --sky:       #D4E3F1;   /* 時間予約のカード・フッター */
+  --time:      #3086D1;   /* 時間予約 */
+  --mark:      #3C83C5;   /* ●・今日の列 */
+  --today:     #D4EAF1;   /* 今日の列の地 */
+  --tri:       #5EE5AF;   /* ▲ */
+  --star:      #5AD3D3;   /* ★ */
+  --line:      #C0CEDF;   /* 診療時間表の線 */
+  --status-line:#C0CEDF;
+  --brown:     #3086D1;   /* 帯グラフの時間予約 */
+  --beige:     #D4E3F1;
+  --op-bg:     #F5F9FC;   /* オープニングの地 */
+
+  --band-menu:  #D2EEEB;  /* できること */
+  --band-fac:   #D2EEEB;  /* 当院のようす */
+  --band-yt:    #F4F1CA;  /* いけぞうチャンネル */
+  --band-access:#F5E8E6;  /* アクセス */
+  --access-card:#D4F1D9;  /* アクセス・駐車場へのカード */
+  --access-label:#48B965;
+  --access-arrow:#C5803C;
+
+  --font: "Kiwi Maru", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-en: "Kiwi Maru", "Hiragino Maru Gothic ProN", sans-serif;
+}
+/* Kiwi Maru の一番太い字は 500。それより太い指定のときに、機械的に太らせない */
+html{ font-synthesis:none; }
+
+/* ---- 見出し：青、真ん中寄せ。一時停止ボタンは右端に重ねる ---- */
+.h2{ color:var(--head); justify-content:center; text-align:center; }
+.sec-head{ position:relative; justify-content:center; margin-bottom: calc(var(--v-1) * 1.5); }
+.sec-head .mq-toggle{ position:absolute; right:0; top:50%; margin-top:-14.5px; color:var(--head); }
+
+/* ---- 色の帯：画面より大きな角丸の形を敷いて、上下をふくらませる ----
+   ・デザイン案は 625px 幅・角丸 220〜300px の四角を、402px の画面の後ろに置いた形
+   ・画面が広くても同じふくらみに見えるよう、横は％で指定している */
+.band{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:none; border-radius:0;
+}
+.band::before{
+  inset:0 -28%; z-index:-1;
+  border:0; border-radius:36% / 220px;
+  background:var(--bg);
+}
+#facility::before,
+#access::before{ border-radius:36.7% / 230px; }
+#youtube::before{ inset:0 -50%; border-radius:37% / 298px; }
+.band .mq-viewport{ margin-inline:0; }
+
+/* ---- ヘッダー ---- */
+.head-tel{ background:var(--sky); color:var(--head); }
+.nav{ border-top-color:var(--sky); }
+
+/* ---- 現在の診療状況 ---- */
+.status{ padding-block: calc(var(--v-1) * 1.5); }
+.status h2{ letter-spacing:.06em; }
+
+/* ---- 診療時間 ---- */
+#hours{ margin-top: var(--v-5); }
+#hours .sec-head{ margin-bottom:4px; }
+.hours tbody td.is-today{ background:var(--today); }
+.hours thead th.is-today{ border-bottom-color:var(--mark); }
+.hours .time{ letter-spacing:0; white-space:nowrap; }
+.mk-none{ width:10px; background:#808080; }
+.legend{ column-gap: var(--h-2); font-size:14px; letter-spacing:0; line-height:1.6; white-space:nowrap; }
+.closed{ margin-top: calc(var(--v-1) / 2); letter-spacing:.06em; }
+
+/* ---- 2つの受付方法 ---- */
+.flow-bar{ height:35px; letter-spacing:.06em; }
+.rsv + .rsv{ margin-top: var(--v-2); }
+.rsv--time{ background:var(--sky); }
+.rsv--time h3,
+.rsv-when{ color:var(--time); }
+.rsv--order h3{ color:var(--orange-ink); }
+.rsv-plus{ border-top-color:var(--orange); letter-spacing:.06em; }
+
+/* ---- アクセス・駐車場へのカード ---- */
+.access-card{ margin-top: var(--v-5); padding-block: var(--v-1); }
+.access-card-label{ color:var(--access-label); letter-spacing:.04em; }
+.access-card .arrow{ color:var(--access-arrow); }
+
+/* ---- 当院のおすすめ ---- */
+.pick{ box-shadow:none; }
+.pick h3{ color:var(--head); padding-inline: calc(var(--h-1) * 3.5); }
+
+/* ---- 池田耳鼻科でできること ---- */
+/* 横に流れる列は上下に11pxずつ余白を持っているので、そのぶんを引いている */
+#menu{ padding-block: var(--v-5) calc(var(--v-1) * 2.25); }
+#menu .sec-head{ margin-bottom: var(--v-1); }
+.menu-card .items{ letter-spacing:.06em; }
+.menu-card .more{ letter-spacing:.08em; }
+
+/* ---- 主な診療料金の目安 ---- */
+.price-table tbody td{ font-size:14px; }
+.price-menu{ font-size:15px; }
+.price-table small,
+.notice-link .nw + .nw{ margin-left:-.5em; }        /* 全角カッコの左の空きを詰めて、行の頭をそろえる */
+.price-note{ letter-spacing:.06em; }
+
+/* ---- 当院のようす ---- */
+#facility{ padding-block: var(--v-4) calc(var(--v-1) * 4.5); }
+#facility .sec-head,
+#osusume .sec-head{ margin-bottom: calc(var(--v-1) / 2); }
+.fac-name{ font-size:15px; }
+.fac-name::after{                                  /* 拡大の印（青い線の虫めがね） */
+  background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23366CAE' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 20 20M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E") center / 19px no-repeat;
+}
+
+/* ============================================================
+   いけぞうチャンネル：3Dスクロール
+   ・ショート動画 … 横に回る。真ん中が大きく、両どなりは奥へ傾く
+   ・ふつうの動画 … 縦に回る。真ん中が大きく、上下は小さく薄い
+   ・位置は JS が transform と opacity だけで動かす。JS が動かないときは、案1と同じ並びで表示する
+   ============================================================ */
+#youtube{ padding-block: var(--v-3) var(--v-4); }
+#youtube .sec-head{ margin-bottom: var(--v-3); }
+.yt-thumb{ background:#D9D9D9; }
+.yt-ttl{ color:var(--head); }
+.yt-mini{ display:none; }
+
+.reel{ position:relative; margin:0; padding:0; list-style:none; }
+.reel.is-3d{ display:block; user-select:none; -webkit-user-select:none; }
+.reel.is-3d li{ position:absolute; inset:0; pointer-events:none; }
+.reel.is-3d .yt-btn{ position:static; display:block; }
+.reel.is-3d .yt-thumb{
+  position:absolute; pointer-events:auto; cursor:pointer;
+  border-radius:4px;
+  will-change:transform, opacity;
+}
+.reel.is-3d .yt-thumb img{ pointer-events:none; -webkit-user-drag:none; }
+.reel.is-3d .yt-play{ opacity:0; transition:opacity .25s ease; }
+.reel.is-3d .is-center .yt-play{ opacity:1; }
+.reel.is-3d .yt-btn:focus-visible{ outline:none; }
+.reel.is-3d .yt-btn:focus-visible .yt-thumb{ outline:3px solid var(--head); outline-offset:3px; }
+.reel.is-3d .yt-ttl{ position:absolute; margin:0; opacity:0; }
+
+/* ショート動画（横） */
+.reel--x.is-3d{
+  --cw:128px;                                      /* 128 × 228px（デザイン案の枠の高さ） */
+  height:calc(var(--cw) * 16 / 9 + var(--v-5));    /* 下は題名2行ぶん */
+  touch-action:pan-y;                              /* 縦のスクロールはじゃましない */
+  cursor:grab;
+}
+.reel--x.is-3d.is-dragging{ cursor:grabbing; }
+.reel--x.is-3d .yt-thumb{ left:50%; top:0; width:var(--cw); margin-left:calc(var(--cw) / -2); }
+.reel--x.is-3d .yt-ttl{
+  left:0; right:0; top:calc(var(--cw) * 16 / 9 + var(--v-1));
+  max-width:308px; margin-inline:auto;             /* 308 = 7 × 44 */
+  font-size:13px; line-height:20px; letter-spacing:.04em; text-align:center;
+}
+
+/* ふつうの動画（縦） */
+.reel--y{
+  margin-top: var(--v-1);
+  padding-top: var(--v-3);
+  border-top:1px dashed #C7BAAB;
+}
+.reel--y.is-3d{
+  --cw:131px;                                      /* 131 × 74px */
+  height:calc(var(--cw) * 1.36 + var(--v-3));      /* 上下にのぞく動画まで入る高さ */
+}
+.reel--y.is-3d li{ top: var(--v-3); }
+.reel--y.is-3d .yt-thumb{
+  left:0; top:50%; width:var(--cw);
+  aspect-ratio:16 / 9;
+  margin-top:calc(var(--cw) * -9 / 32);
+  transform-origin:100% 50%;
+}
+.reel--y.is-3d .yt-ttl,
+.reel--y.is-3d .yt-mini{
+  position:absolute;
+  left:calc(var(--cw) + var(--h-3)); right:0;
+  top:calc(50% - var(--cw) * 9 / 32);
+}
+.reel--y.is-3d .yt-ttl{ -webkit-line-clamp:3; font-size:13px; line-height:20px; letter-spacing:.04em; }
+.reel--y.is-3d .yt-mini{
+  display:block; opacity:0;
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+  margin-top:3px;
+  font-size:11px; line-height:16px; letter-spacing:.04em; color:var(--head);
+}
+.reel--y.is-3d .yt-play{ width:35px; height:25px; margin:-12px 0 0 -17px; border-radius:7px; }
+.reel--y.is-3d .yt-play::before{ border-width:6px 0 6px 10px; }
+
+.btn-yt{ margin-top: var(--v-4); min-height:46px; column-gap: var(--h-2); }
+.btn-yt svg{ width:35px; height:25px; }
+
+@media (min-width: 750px){
+  .reel--x.is-3d{ --cw:154px; }                    /* 154 = 7 × 22 */
+  .reel--y.is-3d{ --cw:196px; }                    /* 196 = 7 × 28 */
+}
+
+/* ---- お知らせ ---- */
+.news{ margin-top:0; }
+.news a{ padding-block: calc(var(--v-1) * 1.4); letter-spacing:.06em; }
+.news-tag{ font-weight:500; }
+.notice{ margin-top: var(--v-2); border-color:var(--chip); padding-top: calc(var(--v-1) * 1.75); }
+.notice h3.notice-ttl{ color:var(--head); }
+.notice-fever{ font-size:13px; line-height:20px; letter-spacing:.07em; padding-right: var(--h-2); margin-top: calc(var(--v-1) * 2.25); }
+.notice-link{ background:var(--chip); padding-block: calc(var(--v-1) * 1.5) var(--h-2); }
+.notice-arrow{ color:var(--mark); }
+
+/* ---- アクセス ---- */
+#access{ margin-top: var(--v-4); padding-block: var(--v-2) var(--v-4); }
+.map{ margin-top:0; aspect-ratio:8 / 5; border-radius: var(--h-3); }
+.access-info dt{ color:var(--head); }
+@media (max-width: 374px){ .access-info div{ grid-template-columns:63px 1fr; } }   /* 住所が1行に収まるように */
+
+/* ---- フッター ---- */
+.footer{ background:var(--sky); padding-top: var(--v-6); }
+.motto{ color:var(--head); }
+.footer-tel{ font-weight:500; }
+.footer-tel a{ color:var(--head); }
+.sns a{ color:var(--head); }
+
+/* ---- 下から出てくる小窓・くわしい内容の見出し ---- */
+.md h3,
+.sheet h3{ color:var(--head); }
+
+/* ---- オープニングのコピー ---- */
+.op-copy{ color:var(--head); }
+</style>
+</head>
+<body>
+
+<!-- ===================== オープニング ===================== -->
+<div class="opening" id="opening" aria-hidden="true">
+  <span class="op-c" style="--x:307; --y:105; --r:82;  --bg:#F4F1CA"></span>
+  <span class="op-c" style="--x:78;  --y:240; --r:58;  --bg:#D4F1D9"></span>
+  <span class="op-c" style="--x:132; --y:549; --r:112; --bg:#F8E1D6"></span>
+  <span class="op-c" style="--x:315; --y:736; --r:59;  --bg:#D2EEEB"></span>
+  <p class="op-copy"><span>皆さんのことを</span><span>家族と思って接する</span></p>
+</div>
+<script>
+/* オープニング：文字をまとめてフェードイン → 3秒たったらフェードアウト。押す・スクロール・キー操作ですぐ終わる */
+(function(){
+  var html = document.documentElement;
+  var op = document.getElementById('opening');
+  var timer = null, done = true;
+  var evs = ['wheel', 'touchmove', 'keydown'];
+  function on(){ evs.forEach(function(e){ window.addEventListener(e, end, { passive:true }); }); }
+  function off(){ evs.forEach(function(e){ window.removeEventListener(e, end, { passive:true }); }); }
+  function end(){
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    off();
+    try { sessionStorage.setItem('ikejibi-op-v6b', '1'); } catch (e) {}
+    op.classList.add('is-leaving');
+    setTimeout(function(){ html.classList.remove('op'); op.classList.remove('is-leaving', 'is-playing'); }, 850);
+    window.__ikeOpDone = true;
+    document.dispatchEvent(new Event('ike:opening-end'));
+  }
+  function play(){
+    done = false;
+    window.__ikeOpDone = false;
+    op.classList.add('is-playing');
+    timer = setTimeout(end, 3000);
+    on();
+  }
+  op.addEventListener('click', end);
+  if (html.classList.contains('op')) play();
+  else window.__ikeOpDone = true;
+})();
+</script>
+
+<!-- ===================== ヘッダー ===================== -->
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <img src="https://ikejibi.jp/images/logo.gif" alt="池田耳鼻咽喉科" width="384" height="55">
+    </a>
+    <div class="head-r">
+      <a class="head-tel" href="tel:0562332933" aria-label="電話する（0562-33-2933）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.8h2.6l1.4 4.1-2 1.4a11 11 0 0 0 6.1 6.1l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.9a2 2 0 0 1 2-2.1z"/></svg>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="globalnav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="nav" id="globalnav" aria-label="ページ内の案内">
+    <ul>
+      <li><a href="#hours">診療時間</a></li>
+      <li><a href="#reserve">受付方法</a></li>
+      <li><a href="#osusume">当院のおすすめ</a></li>
+      <li><a href="#menu">池田耳鼻科でできること</a></li>
+      <li><a href="#price">主な診療料金の目安</a></li>
+      <li><a href="#facility">当院のようす</a></li>
+      <li><a href="#youtube">いけぞうチャンネル</a></li>
+      <li><a href="#news">お知らせ</a></li>
+      <li><a href="#access">アクセス・駐車場</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ===================== メインビジュアル（スライドショー。ハイタッチは左右の白い縁を切り落として、全幅で大きく） ===================== -->
+<h1 class="sr-only">池田耳鼻咽喉科（愛知県東海市・名鉄太田川駅 北口から徒歩2分）</h1>
+<!-- 1枚目はハイタッチ。2枚目から外観・院内（現行サイト「医院紹介」の大きい写真）。
+     待合室とキッズルームは、医院からもらった写真（images フォルダ）
+     切り替えのボタンは置かない。指で左右になぞると切り替わる -->
+<section class="hero-wrap" aria-roledescription="carousel" aria-label="医院の写真">
+  <div class="hero" id="hero-slides" aria-live="off">
+    <figure class="hero-slide hero-slide--main is-active" role="group" aria-roledescription="slide" aria-label="1枚目（全4枚）">
+      <img src="https://ikejibi.jp/images/slide02.jpg" alt="診察室で子どもとハイタッチをする院長"
+           width="1200" height="407" fetchpriority="high" draggable="false">
+    </figure>
+    <figure class="hero-slide" style="--pos:50% 55%; --origin:0% 50%" role="group" aria-roledescription="slide" aria-label="2枚目（全4枚）" aria-hidden="true">
+      <img src="https://ikejibi.jp/images/hospital_info_img01.jpg" alt="池田耳鼻咽喉科の外観。入口の上に医院名の看板"
+           width="792" height="560" decoding="async" draggable="false">
+      <figcaption class="hero-cap">当院外観</figcaption>
+    </figure>
+    <figure class="hero-slide" style="--pos:50% 65%" role="group" aria-roledescription="slide" aria-label="3枚目（全4枚）" aria-hidden="true">
+      <img src="images/waiting_room.jpg" alt="待合室。黒いいすが並び、奥に木のカウンターがある"
+           width="1400" height="930" decoding="async" draggable="false">
+      <figcaption class="hero-cap">待合室</figcaption>
+    </figure>
+    <figure class="hero-slide" style="--pos:50% 53%" role="group" aria-roledescription="slide" aria-label="4枚目（全4枚）" aria-hidden="true">
+      <img src="images/kids_room.jpg" alt="キッズルーム。テレビとタブレットがある"
+           width="1400" height="1050" decoding="async" draggable="false">
+      <figcaption class="hero-cap">キッズルーム</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- ===================== 現在の診療状況 ===================== -->
+  <!-- チェックオンと連携できたら、ここに実際の待ち人数を出す。数字は表示のイメージ -->
+  <section class="status" data-reveal aria-labelledby="status-title">
+    <h2 id="status-title">現在の診療状況</h2>
+    <p class="status-num">お待ちの方<b>8</b>人</p>
+    <span class="status-sample">表示イメージ</span>
+  </section>
+
+  <!-- ===================== 診療時間 ===================== -->
+  <section id="hours">
+    <div class="sec-head" data-reveal><h2 class="h2">診療時間</h2></div>
+    <div data-reveal>
+      <table class="hours">
+        <caption class="sr-only">診療時間</caption>
+        <colgroup><col class="c-time"><col span="7"></colgroup>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th>
+            <th scope="col">金</th><th scope="col">土</th><th scope="col">日</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="slot">午前</span><span class="time">9:30〜12:30</span></th>
+            <td><i class="mk mk-circle"></i><span class="sr-only">診療</span></td>
+            <td><i class="mk mk-circle"></i><span class="sr-only">診療</span></td>
+            <td><i class="mk mk-tri"></i><span class="sr-only">9:30〜12:00</span></td>
+            <td><i class="mk mk-none"></i><span class="sr-only">休診</span></td>
+            <td><i class="mk mk-circle"></i><span class="sr-only">診療</span></td>
+            <td><i class="mk mk-tri"></i><span class="sr-only">9:30〜12:00</span></td>
+            <td><i class="mk mk-none"></i><span class="sr-only">休診</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="slot">午後</span><span class="time">15:30〜18:30</span></th>
+            <td><i class="mk mk-circle"></i><span class="sr-only">診療</span></td>
+            <td><i class="mk mk-circle"></i><span class="sr-only">診療</span></td>
+            <td><i class="mk mk-circle"></i><span class="sr-only">診療</span></td>
+            <td><i class="mk mk-none"></i><span class="sr-only">休診</span></td>
+            <td><i class="mk mk-circle"></i><span class="sr-only">診療</span></td>
+            <td><i class="mk mk-star"></i><span class="sr-only">14:00〜15:00</span></td>
+            <td><i class="mk mk-none"></i><span class="sr-only">休診</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="legend" aria-label="記号の説明">
+        <li><i class="mk mk-tri" aria-hidden="true"></i>午前 9:30〜12:00</li>
+        <li><i class="mk mk-star" aria-hidden="true"></i>午後 14:00〜15:00</li>
+      </ul>
+      <p class="closed">休診日：木曜・日曜・祝日</p>
+    </div>
+  </section>
+
+  <!-- ===================== 2つの受付方法（診療時間のすぐ下に移した） ===================== -->
+  <section id="reserve">
+    <div class="sec-head" data-reveal><h2 class="h2">2つの受付方法があります</h2></div>
+
+    <div class="flow" data-reveal>
+      <div class="flow-bar">
+        <span class="seg-time">時間予約</span>
+        <span class="seg-order">順番受付</span>
+      </div>
+      <div class="flow-scale" aria-hidden="true">
+        <span>1週間前</span>
+        <span class="at9">当日朝 9:00</span>
+      </div>
+    </div>
+
+    <div class="rsv rsv--time" data-reveal>
+      <div class="anim anim-clock" data-anim aria-hidden="true">
+        <svg viewBox="0 0 91 91" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="45.5" cy="45.5" r="27" stroke="#366CAE" stroke-width="2.5"/>
+          <g class="hand hand-h"><path d="M45.5 45.5H32" stroke="#366CAE" stroke-width="3.2"/></g>
+          <g class="hand hand-m"><path d="M45.5 45.5V26" stroke="#F3884B" stroke-width="2.4"/></g>
+          <circle cx="45.5" cy="45.5" r="2.6" fill="#366CAE"/>
+        </svg>
+      </div>
+      <h3>時間予約</h3>
+      <p class="rsv-when"><span class="nw">1週間前 〜</span> <span class="nw">当日 朝9時まで</span></p>
+      <p>来院する時間を決めて予約できます。</p>
+    </div>
+
+    <div class="rsv rsv--order" data-reveal>
+      <div class="anim anim-queue" data-anim aria-hidden="true">
+        <svg viewBox="0 0 91 91" fill="none">
+          <g class="q-line" fill="#F3884B">
+            <g class="q-a"><g class="q-p"><circle cx="27.5" cy="34" r="6"/><path d="M20.5 62V52a7 7 0 0 1 14 0v10z"/></g></g>
+            <g class="q-p"><circle cx="45.5" cy="34" r="6"/><path d="M38.5 62V52a7 7 0 0 1 14 0v10z"/></g>
+            <g class="q-p"><circle cx="63.5" cy="34" r="6"/><path d="M56.5 62V52a7 7 0 0 1 14 0v10z"/></g>
+            <g class="q-d"><g class="q-p"><circle cx="81.5" cy="34" r="6"/><path d="M74.5 62V52a7 7 0 0 1 14 0v10z"/></g></g>
+          </g>
+        </svg>
+      </div>
+      <h3>順番受付</h3>
+      <p class="rsv-when">当日 朝9時から</p>
+      <p>その日の順番を取って来院できます。</p>
+      <p class="rsv-plus">午後の診療分も、朝9時から受付できます</p>
+    </div>
+
+    <a class="u-link reserve-link" href="https://ikejibi.jp/images/uketuke2026.pdf" target="_blank" rel="noopener">受付方法のくわしいご案内</a>
+  </section>
+
+  <!-- ===================== アクセス・駐車場へ（受付方法の下に移した。色を変えて区別） ===================== -->
+  <a class="access-card" href="#access" data-reveal>
+    <span>
+      <span class="access-card-label">アクセス・駐車場</span>
+    </span>
+    <span class="anim anim-car" data-anim aria-hidden="true">
+      <svg viewBox="0 0 91 91" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="car-fade" gradientUnits="userSpaceOnUse" x1="-6" y1="0" x2="12" y2="0">
+            <stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/>
+          </linearGradient>
+          <mask id="car-mask" maskUnits="userSpaceOnUse" x="-60" y="0" width="151" height="91">
+            <rect x="-60" y="0" width="151" height="91" fill="url(#car-fade)"/>
+          </mask>
+        </defs>
+        <path d="M72 41v26" stroke="#613737" stroke-width="2.2"/>
+        <rect x="63" y="23" width="18" height="18" rx="4" fill="#1583CF"/>
+        <text x="72" y="36.6" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Kiwi Maru, sans-serif">P</text>
+        <g mask="url(#car-mask)">
+          <g class="car">
+            <path d="M14 57q0-7 7-7h3l5-8q1.5-2 4-2h9q2.5 0 4 2l5 8h2q6 0 6 6v6H14z" fill="#F3884B"/>
+            <path d="M27.5 49l4-6.5q.7-1 2-1H43q1.3 0 2 1l4 6.5z" fill="#fff"/>
+            <circle cx="24" cy="62.5" r="5" fill="#613737"/>
+            <circle cx="48" cy="62.5" r="5" fill="#613737"/>
+          </g>
+        </g>
+      </svg>
+    </span>
+    <span class="arrow" aria-hidden="true">
+      <svg viewBox="0 0 21 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h19M15 1l5 5-5 5"/></svg>
+    </span>
+  </a>
+
+</div><!-- /.container -->
+
+<!-- ===================== 当院のおすすめ（v4 の「ピックアップ」。左へゆっくり流れる） ===================== -->
+<section class="blk" id="osusume" aria-labelledby="pick-title">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="pick-title">当院のおすすめ</h2>
+      <button class="mq-toggle" type="button" aria-pressed="false" title="一時停止" aria-controls="pick-track">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.4" height="12" rx="1"/><rect x="13.6" y="6" width="3.4" height="12" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8a.8.8 0 0 0-1.2.7z"/></svg>
+        <span class="lbl">一時停止</span>
+      </button>
+    </div>
+  </div>
+  <div class="marquee" data-dir="left" data-speed="24" data-reveal>
+    <div class="mq-viewport">
+      <ul class="mq-track" id="pick-track" aria-label="当院のおすすめ（横に動かせます）">
+
+        <li class="pick">
+          <div class="pick-img" style="--c:#2C9C9F; --bg:#E6F6F6" aria-hidden="true">
+            <svg viewBox="0 0 160 92" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <g opacity=".55">
+                <g transform="translate(40 46) rotate(-40)">
+                  <rect x="-16" y="-6" width="26" height="12" rx="2"/>
+                  <path d="M-16 0h-7M-23-6v12M10 0h11"/>
+                </g>
+                <circle cx="40" cy="46" r="25"/>
+                <path d="M22 28l36 36"/>
+              </g>
+              <path d="M110 12c0 0-22 25-22 41a22 22 0 0 0 44 0c0-16-22-41-22-41z" fill="#fff"/>
+              <circle cx="102" cy="53" r="2.4" fill="currentColor" stroke="none"/>
+              <circle cx="118" cy="53" r="2.4" fill="currentColor" stroke="none"/>
+              <path d="M103 61q7 6 14 0"/>
+              <path d="M144 16v12M138 22h12" stroke-width="2.5"/>
+              <path d="M76 80v8M72 84h8" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h3>注射をしない<br>アレルギー検査</h3>
+          <p class="pick-txt">小中高生を対象に、注射を使わないアレルギー検査を行っています。</p>
+          <p class="pick-more"><a href="https://youtu.be/A8X6yrm3aNo" target="_blank" rel="noopener"><span>動画で見る</span><span aria-hidden="true">→</span></a></p>
+        </li>
+
+        <li class="pick">
+          <div class="pick-img" style="--c:#8572C4; --bg:#F2EFFB" aria-hidden="true">
+            <svg viewBox="0 0 160 92" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M36 12a16 16 0 1 0 17 23 13 13 0 0 1-17-23z"/>
+              <rect x="44" y="58" width="80" height="22" rx="11" fill="#fff"/>
+              <circle cx="78" cy="50" r="18" fill="#fff"/>
+              <path d="M69 49q3 3 6 0M82 49q3 3 6 0"/>
+              <circle cx="79" cy="58" r="2.5"/>
+              <g fill="currentColor" stroke="none" font-family="Quicksand, sans-serif" font-weight="700">
+                <text x="104" y="42" font-size="17">Z</text>
+                <text x="119" y="29" font-size="13">z</text>
+                <text x="131" y="18" font-size="10">z</text>
+              </g>
+            </svg>
+          </div>
+          <h3>自宅でできる<br>いびき検査</h3>
+          <p class="pick-txt">いつもどおりご自宅で眠りながら、気軽にいびきの検査ができます。</p>
+          <p class="pick-more"><a href="https://youtu.be/Rza08gh8SdI" target="_blank" rel="noopener"><span>動画で見る</span><span aria-hidden="true">→</span></a></p>
+        </li>
+
+        <li class="pick">
+          <div class="pick-img" style="--c:#B38E10; --bg:#FBF5DD" aria-hidden="true">
+            <svg viewBox="0 0 160 92" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(14 54)">
+                <rect x="18" y="-10" width="56" height="20" rx="3" fill="#fff"/>
+                <path d="M32-10v8M44-10v8M56-10v8"/>
+                <path d="M18 0H6M6-10v20"/>
+                <path d="M74-5h8v10h-8M82 0h20"/>
+              </g>
+              <path d="M128 10v26M116.7 16.5l22.6 13M116.7 29.5l22.6-13"/>
+              <path d="M40 14v14M34 17.5l12 7M34 24.5l12-7" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h3>インフルエンザ<br>予防接種</h3>
+          <p class="pick-txt">インフルエンザの予防接種を行っています。予約の方法はご案内をご覧ください。</p>
+          <p class="pick-more"><a href="https://ikejibi.jp/images/influ_yoyaku.pdf" target="_blank" rel="noopener"><span>くわしいご案内（PDF）</span><span aria-hidden="true">→</span></a></p>
+        </li>
+
+        <li class="pick">
+          <div class="pick-img" style="--c:#D2678C; --bg:#FDEEF3" aria-hidden="true">
+            <svg viewBox="0 0 160 92" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(14 10) scale(2.9)" stroke-width="1.15">
+                <path d="M7.7 9.6a4.3 4.3 0 0 1 8.6 0c0 1.9-1.1 2.9-2 3.8-.8.8-1.3 1.4-1.3 2.4a1.9 1.9 0 0 1-3.8 0"/>
+                <path d="M10.8 9.7a1.3 1.3 0 0 1 2.6 0c0 .9-.7 1.4-1.2 1.9"/>
+              </g>
+              <path d="M112 46m-4 0a4 4 0 1 1 8 0a8 8 0 1 1-16 0a12 12 0 1 1 24 0a16 16 0 1 1-32 0a20 20 0 1 1 40 0"/>
+              <path d="M146 14v10M141 19h10" stroke-width="2.5"/>
+              <path d="M80 78v8M76 82h8" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h3>めまいの診療</h3>
+          <p class="pick-txt">ぐるぐる・ふわふわするめまいは、耳の奥が原因のこともあります。</p>
+          <p class="pick-more"><a href="https://ikejibi.jp/info.html"><span>診療案内を見る</span><span aria-hidden="true">→</span></a></p>
+        </li>
+
+        <li class="pick">
+          <div class="pick-img" style="--c:#D27C1F; --bg:#FDF1E2" aria-hidden="true">
+            <svg viewBox="0 0 160 92" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="34" y="10" width="42" height="72" rx="8" fill="#fff"/>
+              <path d="M49 18h12"/>
+              <path d="M55 36v16M47 44h16"/>
+              <path d="M84 30c12-14 30-12 38 4" stroke-dasharray="2 7"/>
+              <rect x="100" y="44" width="40" height="30" rx="3" fill="#fff"/>
+              <path d="M100 54h40M120 44v10"/>
+            </svg>
+          </div>
+          <h3>オンライン診療</h3>
+          <p class="pick-txt">来院せずに診察を受けられ、お薬はご自宅に届きます。</p>
+          <p class="pick-more"><a href="https://ikejibi.jp/images/online.pdf" target="_blank" rel="noopener"><span>くわしいご案内（PDF）</span><span aria-hidden="true">→</span></a></p>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 池田耳鼻科でできること（ミントの帯。右へゆっくり流れる） ===================== -->
+<section class="blk band" id="menu" style="--bg:var(--band-menu)" data-detail="inline" aria-labelledby="menu-title">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="menu-title">池田耳鼻科でできること</h2>
+      <button class="mq-toggle" type="button" aria-pressed="false" title="一時停止" aria-controls="menu-track">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.4" height="12" rx="1"/><rect x="13.6" y="6" width="3.4" height="12" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8a.8.8 0 0 0-1.2.7z"/></svg>
+        <span class="lbl">一時停止</span>
+      </button>
+    </div>
+  </div>
+  <div class="marquee" data-dir="right" data-speed="20" data-reveal>
+    <div class="mq-viewport">
+      <ul class="mq-track" id="menu-track" aria-label="池田耳鼻科でできること（横に動かせます）">
+        <li class="menu-item"><button class="menu-card" type="button" data-key="ear" aria-controls="menu-detail" style="--c:#2C9C9F; --bg:#E6F6F6">
+          <span class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.7 9.6a4.3 4.3 0 0 1 8.6 0c0 1.9-1.1 2.9-2 3.8-.8.8-1.3 1.4-1.3 2.4a1.9 1.9 0 0 1-3.8 0"/><path d="M10.8 9.7a1.3 1.3 0 0 1 2.6 0c0 .9-.7 1.4-1.2 1.9"/><path d="M8.6 18.2c.4 1.2 1.5 2 2.8 2"/></svg>
+          </span>
+          <span class="ttl">みみの症状</span>
+          <span class="items">中耳炎・難聴・耳鳴り<br>めまい・補聴器のご相談</span>
+          <span class="more">詳しく見る</span>
+        </button></li>
+        <li class="menu-item"><button class="menu-card" type="button" data-key="nose" aria-controls="menu-detail" style="--c:#6E9F1E; --bg:#F1F8E3">
+          <span class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.3 4.2c.2 3-.4 4.9-1.5 6.9l-1.3 2.3c-.4.8.1 1.7 1 1.7h.9"/><path d="M16.3 13c1 .8 1.6 1.9 1.6 3.1 0 2-1.9 3.6-4.2 3.6-2.1 0-3.8-1.3-4.1-3"/><circle cx="13.7" cy="16.4" r="1.1"/></svg>
+          </span>
+          <span class="ttl">はなの症状</span>
+          <span class="items">花粉症・鼻水・鼻づまり<br>蓄膿症・レーザー治療</span>
+          <span class="more">詳しく見る</span>
+        </button></li>
+        <li class="menu-item"><button class="menu-card" type="button" data-key="throat" aria-controls="menu-detail" style="--c:#D2678C; --bg:#FDEEF3">
+          <span class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 4.4c0 2.3-.5 3.3-1.1 4.3-.5.9-.8 1.8-.5 2.7.4 1.3 1.4 2.1 1.4 3.4v5.3"/><path d="M15.6 4.4c0 2.3.5 3.3 1.1 4.3.5.9.8 1.8.5 2.7-.4 1.3-1.4 2.1-1.4 3.4v5.3"/><path d="M8.3 16.1c1.1.5 2.4.8 3.7.8s2.6-.3 3.7-.8"/><path d="M8.3 19c1.1.5 2.4.8 3.7.8s2.6-.3 3.7-.8"/></svg>
+          </span>
+          <span class="ttl">のどの症状</span>
+          <span class="items">のどの痛み・声がれ<br>いびき・首のしこり</span>
+          <span class="more">詳しく見る</span>
+        </button></li>
+        <li class="menu-item"><button class="menu-card" type="button" data-key="other" aria-controls="menu-detail" style="--c:#8572C4; --bg:#F2EFFB">
+          <span class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V15h-.5A2.5 2.5 0 0 1 4 12.5"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="12" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg>
+          </span>
+          <span class="ttl">そのほか</span>
+          <span class="items">予防接種・発熱外来<br>オンライン診療</span>
+          <span class="more">詳しく見る</span>
+        </button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container">
+    <div class="menu-detail md" id="menu-detail" hidden aria-live="polite"></div>
+  </div>
+
+  <!-- くわしい内容（現行サイトの「診療案内」から、みみ・はな・のどに分けた） -->
+  <template data-menu="ear">
+    <h3 class="fx" style="--i:0">みみの症状</h3>
+    <p class="md-lead fx" style="--i:1">きこえ・耳の痛み・めまいなど、耳の症状をみています。</p>
+    <ul class="md-list" style="--c:#2C9C9F">
+      <li class="fx" style="--i:2">中耳炎など、耳の痛み・耳だれ</li>
+      <li class="fx" style="--i:3">難聴・耳鳴り（聴力検査ができます）</li>
+      <li class="fx" style="--i:4">めまい</li>
+      <li class="fx" style="--i:5">補聴器のご相談・メンテナンス（週2回）</li>
+      <li class="fx" style="--i:6">医療用ヘルストロンによる電位治療</li>
+    </ul>
+    <a class="md-link u-link fx" style="--i:7" href="https://ikejibi.jp/info.html">診療案内をくわしく見る</a>
+  </template>
+  <template data-menu="nose">
+    <h3 class="fx" style="--i:0">はなの症状</h3>
+    <p class="md-lead fx" style="--i:1">花粉症などのアレルギーや、鼻水・鼻づまりの治療をしています。</p>
+    <ul class="md-list" style="--c:#6E9F1E">
+      <li class="fx" style="--i:2">花粉症・アレルギー性鼻炎</li>
+      <li class="fx" style="--i:3">レーザー治療・舌下免疫療法（スギ・ダニ）</li>
+      <li class="fx" style="--i:4">鼻水・鼻づまり・蓄膿症（副鼻腔炎）</li>
+      <li class="fx" style="--i:5">鼻洗浄</li>
+      <li class="fx" style="--i:6">注射をしないアレルギー検査（小中高生）</li>
+    </ul>
+    <a class="md-link u-link fx" style="--i:7" href="https://ikejibi.jp/info.html">診療案内をくわしく見る</a>
+  </template>
+  <template data-menu="throat">
+    <h3 class="fx" style="--i:0">のどの症状</h3>
+    <p class="md-lead fx" style="--i:1">のどの痛みやかぜから、いびき・腫瘍のご相談まで。</p>
+    <ul class="md-list" style="--c:#D2678C">
+      <li class="fx" style="--i:2">のどの痛み・かぜ</li>
+      <li class="fx" style="--i:3">声がれ・せき・口内炎</li>
+      <li class="fx" style="--i:4">いびき・睡眠時無呼吸症候群（自宅での検査、CPAP療法）</li>
+      <li class="fx" style="--i:5">首のしこり、耳鼻咽喉科のがん・腫瘍のご相談</li>
+    </ul>
+    <a class="md-link u-link fx" style="--i:6" href="https://ikejibi.jp/info.html">診療案内をくわしく見る</a>
+  </template>
+  <template data-menu="other">
+    <h3 class="fx" style="--i:0">そのほか</h3>
+    <p class="md-lead fx" style="--i:1">予防接種や、来院せずに受けられる診療もあります。</p>
+    <ul class="md-list" style="--c:#8572C4">
+      <li class="fx" style="--i:2">インフルエンザ予防接種</li>
+      <li class="fx" style="--i:3">発熱外来（隔離室が3室あります）</li>
+      <li class="fx" style="--i:4">オンライン診療（お薬はご自宅に届きます）</li>
+    </ul>
+    <a class="md-link u-link fx" style="--i:5" href="https://ikejibi.jp/info.html">診療案内をくわしく見る</a>
+  </template>
+</section>
+
+<div class="container">
+
+  <!-- ===================== 主な診療料金の目安 ===================== -->
+  <!-- 初診料・再診料は令和8年度の点数（初診料291点・再診料76点）から計算。公式の点数表で最終確認すること。
+       そのほかの金額は医院の料金表（メニュー表）をもらってから入れる。項目は v4 のラフどおり
+       （修正要件の「利用駐車に関してはメニュー表がある」は「美容注射」の聞き間違い） -->
+  <section class="blk" id="price" aria-labelledby="price-title">
+    <div class="sec-head" data-reveal><h2 class="h2" id="price-title">主な診療料金の目安</h2></div>
+    <div data-reveal>
+      <table class="price-table">
+        <caption class="sr-only">主な診療料金の目安（ご負担の割合ごと）</caption>
+        <colgroup><col class="c-item"><col><col></colgroup>
+        <thead>
+          <tr><th scope="col">項目</th><th scope="col">3割負担</th><th scope="col">1割負担</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">初診料</th><td>約870円</td><td>約290円</td></tr>
+          <tr><th scope="row">再診料</th><td>約230円</td><td>約80円</td></tr>
+          <tr><th scope="row">レントゲン検査</th><td class="tbd">〇〇〇円</td><td class="tbd">〇〇〇円</td></tr>
+          <tr><th scope="row"><span class="nw">インフルエンザ</span><span class="nw">予防接種</span><small>（自費）</small></th><td class="self tbd" colspan="2">〇〇〇円</td></tr>
+          <!-- 美容注射は医院のメニュー表に金額が載っている。メニュー表をもらったらリンク先を差し替える -->
+          <tr><th scope="row">美容注射<small>（自費）</small></th><td class="self" colspan="2"><a class="price-menu" href="#">メニュー表を見る</a></td></tr>
+        </tbody>
+      </table>
+      <p class="price-note">※初診料・再診料は、国が定める点数（初診料291点・再診料76点、1点10円）から計算した金額です。実際には、検査・処置・お薬の代金などが加わります。</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== 当院のようす（ミントの帯。左へゆっくり流れる。料金表の下） ===================== -->
+<section class="blk band" id="facility" style="--bg:var(--band-fac)" data-fac="zoom" aria-labelledby="fac-title">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="fac-title">当院のようす</h2>
+      <button class="mq-toggle" type="button" aria-pressed="false" title="一時停止" aria-controls="fac-track">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.4" height="12" rx="1"/><rect x="13.6" y="6" width="3.4" height="12" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8a.8.8 0 0 0-1.2.7z"/></svg>
+        <span class="lbl">一時停止</span>
+      </button>
+    </div>
+  </div>
+  <div class="marquee" data-dir="left" data-speed="22" data-reveal>
+    <div class="mq-viewport">
+      <ul class="mq-track" id="fac-track" aria-label="当院のようす（横に動かせます）">
+        <li class="fac-item"><button class="fac-btn" type="button" data-big="https://ikejibi.jp/images/hospital_info_img01.jpg" data-w="792" data-h="560">
+          <span class="fac-ph"><img src="https://ikejibi.jp/images/hospital_info_img01.jpg" alt="池田耳鼻咽喉科の外観" width="792" height="560" loading="lazy" style="--pos:30% 50%"></span>
+          <span class="fac-name">当院外観</span>
+          <span class="fac-txt">オレンジ色のレンガの建物です。駐車場は35台分あります。</span>
+        </button></li>
+        <li class="fac-item"><button class="fac-btn" type="button" data-big="images/aquarium.jpg" data-w="1400" data-h="788">
+          <span class="fac-ph"><img src="images/aquarium.jpg" alt="待合室の大きな水槽と熱帯魚" width="1400" height="788" loading="lazy"></span>
+          <span class="fac-name">熱帯魚</span>
+          <span class="fac-txt">院内には大きな水槽が2つ。お魚を見ながら、リラックスして待てます。</span>
+        </button></li>
+        <li class="fac-item"><button class="fac-btn" type="button" data-big="images/kids_room.jpg" data-w="1400" data-h="1050">
+          <span class="fac-ph"><img src="images/kids_room.jpg" alt="キッズルーム" width="1400" height="1050" loading="lazy"></span>
+          <span class="fac-name">キッズルーム</span>
+          <span class="fac-txt">ゲーム機や絵本がそろった広いお部屋です。壁にお絵かきもできます。</span>
+        </button></li>
+        <li class="fac-item"><button class="fac-btn" type="button" data-big="images/diaper_table.jpg" data-w="1400" data-h="928">
+          <span class="fac-ph"><img src="images/diaper_table.jpg" alt="トイレのおむつ交換台" width="1400" height="928" loading="lazy"></span>
+          <span class="fac-name">おむつ交換台</span>
+          <span class="fac-txt">トイレには、おむつ交換台とベビーチェアがあります。</span>
+        </button></li>
+        <li class="fac-item"><button class="fac-btn" type="button" data-big="images/nose_wash.jpg" data-w="1400" data-h="928">
+          <span class="fac-ph"><img src="images/nose_wash.jpg" alt="鼻洗浄機" width="1400" height="928" loading="lazy"></span>
+          <span class="fac-name">鼻洗浄機</span>
+          <span class="fac-txt">鼻の中を洗い流して、すっきりさせる機械です。</span>
+        </button></li>
+        <li class="fac-item"><button class="fac-btn" type="button" data-big="images/healthtron.jpg" data-w="1400" data-h="1050">
+          <span class="fac-ph"><img src="images/healthtron.jpg" alt="医療用ヘルストロン" width="1400" height="1050" loading="lazy"></span>
+          <span class="fac-name">ヘルストロン</span>
+          <span class="fac-txt">医療用の電位治療器（3万ボルト）です。耳鳴り・不眠症・肩こりなどに効果があるといわれています（保険適用）。</span>
+        </button></li>
+        <li class="fac-item"><button class="fac-btn" type="button" data-big="https://ikejibi.jp/images/hospital_info_img07.jpg" data-w="371" data-h="560">
+          <span class="fac-ph"><img src="https://ikejibi.jp/images/hospital_info_img07.jpg" alt="レーザー治療器" width="371" height="560" loading="lazy" style="--pos:50% 55%"></span>
+          <span class="fac-name">レーザー・舌下免疫療法</span>
+          <span class="fac-txt">花粉症などのアレルギーに、レーザー治療や舌下免疫療法（スギ・ダニ）を行っています。</span>
+        </button></li>
+        <li class="fac-item"><button class="fac-btn" type="button" data-big="https://ikejibi.jp/images/hospital_info_img08.jpg" data-w="394" data-h="256">
+          <span class="fac-ph"><img src="https://ikejibi.jp/images/hospital_info_img08.jpg" alt="当院のロゴマーク いけぞう" width="394" height="256" loading="lazy"></span>
+          <span class="fac-name">いけぞう</span>
+          <span class="fac-txt">当院のロゴマークです。インスタグラム（＠ikejibi）やフェイスブック（＠ikezou）でコメントしています。</span>
+        </button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== いけぞうチャンネル（黄色の帯。3Dスクロール） ===================== -->
+<section class="blk band" id="youtube" style="--bg:var(--band-yt)" aria-labelledby="yt-title">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <h2 class="h2" id="yt-title">
+        <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="currentColor"/><path d="M11.2 6.2v7.6l6.6-3.8z" fill="#fff"/></svg>
+        いけぞうチャンネル
+      </h2>
+      <button class="mq-toggle" type="button" aria-pressed="false" title="一時停止" aria-controls="reel-short reel-wide">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.4" height="12" rx="1"/><rect x="13.6" y="6" width="3.4" height="12" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 6.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8a.8.8 0 0 0-1.2.7z"/></svg>
+        <span class="lbl">一時停止</span>
+      </button>
+    </div>
+
+    <!-- 3Dスクロール：ショート動画は横に、ふつうの動画は縦に回る。となりの動画を押すと真ん中に来て、真ん中を押すと再生 -->
+    <ul class="reel reel--x yt-grid" id="reel-short" data-axis="x" data-reveal aria-label="ショート動画">
+      <li><button class="yt-btn" type="button" data-vid="VMkIKdg_m8c" data-kind="short">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/VMkIKdg_m8c/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false"><span class="yt-play" aria-hidden="true"></span></span>
+        <span class="yt-ttl">子どもの鼻水がうまく吸えない？知っておきたい鼻吸いのコツ！</span>
+      </button></li>
+      <li><button class="yt-btn" type="button" data-vid="05bvw0e2MDo" data-kind="short">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/05bvw0e2MDo/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false"><span class="yt-play" aria-hidden="true"></span></span>
+        <span class="yt-ttl">イヤホン・ヘッドホンの音量、大丈夫？ヘッドホン難聴にご注意！</span>
+      </button></li>
+      <li><button class="yt-btn" type="button" data-vid="lT5d_ogO5xY" data-kind="short">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/lT5d_ogO5xY/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false"><span class="yt-play" aria-hidden="true"></span></span>
+        <span class="yt-ttl">子どもの耳鼻科受診｜こわがらず安全に診察するための「抱っこのコツ」</span>
+      </button></li>
+      <li><button class="yt-btn" type="button" data-vid="YUjG-V7YGsI" data-kind="short">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/YUjG-V7YGsI/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false"><span class="yt-play" aria-hidden="true"></span></span>
+        <span class="yt-ttl">何度も検査しなくていい？1回で12種類を調べる発熱PCR検査</span>
+      </button></li>
+    </ul>
+
+    <ul class="reel reel--y yt-list" id="reel-wide" data-axis="y" data-reveal aria-label="動画">
+      <li><button class="yt-btn" type="button" data-vid="86oAVRVeXYc" data-kind="wide">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/86oAVRVeXYc/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" draggable="false"><span class="yt-play" aria-hidden="true"></span></span>
+        <span class="yt-ttl">【2026年度 フルミスト】注射しないインフルエンザ経鼻ワクチン｜対象年齢・料金・接種方法を解説</span>
+        <span class="yt-mini" aria-hidden="true">【2026年度 フルミスト】注射しないインフルエンザ経鼻ワクチン｜対象年齢・料金・接種方法を解説</span>
+      </button></li>
+      <li><button class="yt-btn" type="button" data-vid="bSusAEvBL6s" data-kind="wide">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/bSusAEvBL6s/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" draggable="false"><span class="yt-play" aria-hidden="true"></span></span>
+        <span class="yt-ttl">耳鼻科を怖がるお子さんへ｜安心・安全な診察の受け方</span>
+        <span class="yt-mini" aria-hidden="true">耳鼻科を怖がるお子さんへ｜安心・安全な診察の受け方</span>
+      </button></li>
+      <li><button class="yt-btn" type="button" data-vid="t7jbXEbLTXU" data-kind="wide">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/t7jbXEbLTXU/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" draggable="false"><span class="yt-play" aria-hidden="true"></span></span>
+        <span class="yt-ttl">子どもの鼻水、正しい吸い方は？耳鼻科医がコツを教えます</span>
+        <span class="yt-mini" aria-hidden="true">子どもの鼻水、正しい吸い方は？耳鼻科医がコツを教えます</span>
+      </button></li>
+      <li><button class="yt-btn" type="button" data-vid="ByN6BC-HEVQ" data-kind="wide">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/ByN6BC-HEVQ/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" draggable="false"><span class="yt-play" aria-hidden="true"></span></span>
+        <span class="yt-ttl">その鼻水、風邪？アレルギー？耳鼻科医が見分け方を解説</span>
+        <span class="yt-mini" aria-hidden="true">その鼻水、風邪？アレルギー？耳鼻科医が見分け方を解説</span>
+      </button></li>
+      <li><button class="yt-btn" type="button" data-vid="A8X6yrm3aNo" data-kind="wide">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/A8X6yrm3aNo/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" draggable="false"><span class="yt-play" aria-hidden="true"></span></span>
+        <span class="yt-ttl">【アレルギー検査】注射嫌いでも大丈夫！注射をしないアレルギー検査</span>
+        <span class="yt-mini" aria-hidden="true">【アレルギー検査】注射嫌いでも大丈夫！注射をしないアレルギー検査</span>
+      </button></li>
+      <li><button class="yt-btn" type="button" data-vid="e0s2HBm8b-k" data-kind="wide">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/e0s2HBm8b-k/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" draggable="false"><span class="yt-play" aria-hidden="true"></span></span>
+        <span class="yt-ttl">【花粉症】つらい季節に備えよう！シーズン直前に行う「初期療法」とは</span>
+        <span class="yt-mini" aria-hidden="true">【花粉症】つらい季節に備えよう！シーズン直前に行う「初期療法」とは</span>
+      </button></li>
+      <li><button class="yt-btn" type="button" data-vid="Dd5xZvJViS0" data-kind="wide">
+        <span class="yt-thumb"><img src="https://i.ytimg.com/vi/Dd5xZvJViS0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" draggable="false"><span class="yt-play" aria-hidden="true"></span></span>
+        <span class="yt-ttl">【いびき】自宅で簡単！いびきの検査（睡眠時無呼吸症候群について）</span>
+        <span class="yt-mini" aria-hidden="true">【いびき】自宅で簡単！いびきの検査（睡眠時無呼吸症候群について）</span>
+      </button></li>
+    </ul>
+
+    <a class="btn-yt" href="https://www.youtube.com/@ikejibi" target="_blank" rel="noopener" data-reveal>
+      <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="currentColor"/><path d="M11.2 6.2v7.6l6.6-3.8z" fill="#fff"/></svg>
+      チャンネルでもっと見る
+    </a>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- ===================== お知らせ ===================== -->
+  <section class="blk" id="news" aria-labelledby="news-title">
+    <div class="sec-head" data-reveal><h2 class="h2" id="news-title">お知らせ</h2></div>
+    <ul class="news" data-reveal>
+      <li><a href="https://ikejibi.jp/images/year_2027.pdf" target="_blank" rel="noopener">
+        <span class="news-tag">PDF</span><span class="news-ttl">年末年始のお休みについて</span></a></li>
+      <li><a href="https://ikejibi.jp/images/influ_yoyaku.pdf" target="_blank" rel="noopener">
+        <span class="news-tag">PDF</span><span class="news-ttl">インフルエンザ予防接種を実施しています</span></a></li>
+      <li><a href="https://symview.me/medical_interview_flows/ikejibi/public/?url_kind=1&amp;interview_datetime=today" target="_blank" rel="noopener">
+        <span class="news-tag">Web問診</span><span class="news-ttl">熱がある方・咳が出る方は、ご来院前に必ずWeb問診票を入力してください</span></a></li>
+      <li><a href="https://ikejibi.jp/images/uketuke2026.pdf" target="_blank" rel="noopener">
+        <span class="news-tag">PDF</span><span class="news-ttl">時間でのご予約もできます</span></a></li>
+      <li><a href="https://youtu.be/A8X6yrm3aNo" target="_blank" rel="noopener">
+        <span class="news-tag">動画</span><span class="news-ttl">小中高生を対象に「注射をしないアレルギー検査」を行っています</span></a></li>
+      <li><a href="https://youtu.be/Rza08gh8SdI" target="_blank" rel="noopener">
+        <span class="news-tag">動画</span><span class="news-ttl">ご自宅で気軽にできる<span style="display:inline-block">「いびきの検査」</span>も行っています</span></a></li>
+      <li><a href="https://ikejibi.jp/images/online.pdf" target="_blank" rel="noopener">
+        <span class="news-tag">PDF</span><span class="news-ttl">来院せずにお薬がご自宅に届く「オンライン診療」について</span></a></li>
+      <li><a href="https://ikejibi.jp/images/shiharai-2025.pdf" target="_blank" rel="noopener">
+        <span class="news-tag">PDF</span><span class="news-ttl">キャッシュレス決済について</span></a></li>
+    </ul>
+
+    <!-- 医療機関として必ず掲載するもの（文言は現行サイトのまま） -->
+    <div class="notice" id="notice" data-reveal aria-label="医療機関としてのお知らせ" role="group">
+      <h3 class="notice-ttl">発熱外来について</h3>
+      <p class="notice-fever">３つの隔離室を利用した空間的＆動的分離の上で、受診歴を問わない発熱症状などの検査・診療も行っています</p>
+      <a class="notice-link" href="https://ikejibi.jp/images/keijibutu2026.pdf" target="_blank" rel="noopener">
+        <span><span class="nw">当院の施設基準など</span><span class="nw">（告知事項）</span><small>PDFが開きます</small></span><span class="notice-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== アクセス・駐車場（ピンクの帯） ===================== -->
+<section class="blk band" id="access" style="--bg:var(--band-access)" aria-labelledby="access-title">
+  <div class="container">
+    <div class="sec-head" data-reveal><h2 class="h2" id="access-title">アクセス</h2></div>
+    <div class="map" data-reveal>
+      <iframe
+        src="https://www.google.com/maps?q=%E6%B1%A0%E7%94%B0%E8%80%B3%E9%BC%BB%E5%92%BD%E5%96%89%E7%A7%91%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E6%9D%B1%E6%B5%B7%E5%B8%82%E5%A4%A7%E7%94%B0%E7%94%BA%E5%BE%8C%E7%94%B01037&amp;hl=ja&amp;z=17&amp;output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="池田耳鼻咽喉科の地図"></iframe>
+    </div>
+    <dl class="access-info" data-reveal>
+      <div><dt>住所</dt><dd>愛知県東海市大田町後田1037</dd></div>
+      <div><dt>駐車場</dt><dd>35台</dd></div>
+      <div><dt>電話</dt><dd><a class="tel" href="tel:0562332933">0562-33-2933</a></dd></div>
+      <div><dt>休診日</dt><dd>木曜・日曜・祝日</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== フッター ===================== -->
+<footer class="footer">
+  <div class="container">
+    <p class="motto" data-reveal><span>皆さんのことを</span><span>家族と思って接する</span></p>
+
+    <div class="footer-brand">
+      <img src="https://ikejibi.jp/images/logo.gif" alt="池田耳鼻咽喉科" width="384" height="55" loading="lazy">
+    </div>
+    <p class="footer-addr">愛知県東海市大田町後田1037<br>名鉄太田川駅 北口から徒歩2分</p>
+    <p class="footer-tel"><a href="tel:0562332933">0562-33-2933</a></p>
+    <p class="footer-closed">休診日：木曜・日曜・祝日</p>
+
+    <ul class="sns">
+      <li>
+        <a class="is-youtube" href="https://www.youtube.com/@ikejibi" target="_blank" rel="noopener" aria-label="YouTube（いけぞうチャンネル）">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="is-instagram" href="https://www.instagram.com/ikejibi/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3zm0 11A4.3 4.3 0 1 1 16.3 12 4.3 4.3 0 0 1 12 16.3zm8.5-11.3a1.6 1.6 0 1 1-1.6-1.6 1.6 1.6 0 0 1 1.6 1.6z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="is-facebook" href="https://www.facebook.com/ikezou/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.6 4.5-4.6 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-1.9.9-1.9 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/></svg>
+        </a>
+      </li>
+    </ul>
+
+    <p class="copyright">© 2026 IKEDA E.N.T CLINIC.</p>
+  </div>
+</footer>
+
+<!-- ===================== 下部の固定バー ===================== -->
+<nav class="mobile-bar" aria-label="受付">
+  <a class="is-monshin" href="https://symview.me/medical_interview_flows/ikejibi/public/?url_kind=1&amp;interview_datetime=today" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12.5h6M9 16.5h3"/></svg>
+    Web問診
+  </a>
+  <a class="is-web" href="https://ikejibi.mdja.jp/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg>
+    Web受付
+  </a>
+
+  <!-- いけぞう（スクロールに合わせてボタンの上を歩く。飾りなので読み上げない） -->
+  <div class="walker" aria-hidden="true">
+    <div class="walker-x">
+      <div class="walker-dir">
+        <svg class="walker-heart" viewBox="0 0 24 22"><path d="M12 21S3.2 15.6 1.4 10.2C.2 6.5 2.6 2.6 6.4 2.6c2.4 0 4.1 1.4 5.6 3.4 1.5-2 3.2-3.4 5.6-3.4 3.8 0 6.2 3.9 5 7.6C20.8 15.6 12 21 12 21z" fill="#EF93B1"/></svg>
+        <div class="walker-step">
+          <div class="walker-jump">
+            <svg class="walker-body" viewBox="28 16 1244 1020">
+              <path fill="#0096E0" fill-rule="evenodd" stroke="#fff" stroke-width="60" stroke-linejoin="round" paint-order="stroke" d="M760 48C510 60 293 200 183 400C95 558 64 741 59 920C59 954 77 996 120 995C165 998 188 955 193 920C195 878 201 838 214 801C228 767 242 724 285 711Q291 705 298 711C318 716 329 736 338 751A479 479 0 1 0 760 48ZM463 527A297 297 0 1 0 1057 527A297 297 0 1 0 463 527Z"/>
+              <path d="M247 466a62 62 0 0 1 124 0" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== 下から出てくる小窓（写真・動画・くわしい内容） ===================== -->
+<dialog class="sheet" id="sheet" aria-label="くわしく見る">
+  <div class="sheet-inner">
+    <button class="sheet-close" type="button" aria-label="閉じる">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="sheet-body"></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  window.__ike = 1;
+  var html = document.documentElement;
+  var reduced = html.classList.contains('is-reduced');
+
+  /* ---------- メインビジュアルのスライドショー ---------- */
+  (function () {
+    var wrap = document.querySelector('.hero-wrap');
+    if (!wrap) return;
+    var frame = wrap.querySelector('.hero');
+    var slides = Array.prototype.slice.call(wrap.querySelectorAll('.hero-slide'));
+    var dots = Array.prototype.slice.call(wrap.querySelectorAll('.hero-dot'));
+    var btn = wrap.querySelector('.hero-toggle');
+    var INTERVAL = 5000, FADE = 1200;
+    var cur = 0, timer = 0, leaveT = 0;
+    var userPaused = false, visible = true, hover = false, kbFocus = false, ready = false;
+
+    /* 何枚目うしろにあるか（data-d。0 が表示中）。D案は写真を重ねて見せるので、これで並びを決める */
+    function depth() {
+      slides.forEach(function (s, k) { s.setAttribute('data-d', (k - cur + slides.length) % slides.length); });
+    }
+    depth();
+
+    function show(i, byUser) {
+      i = (i + slides.length) % slides.length;
+      if (i === cur) return;
+      var prev = slides[cur];
+      clearTimeout(leaveT);
+      slides.forEach(function (s) { s.classList.remove('is-leaving'); });
+      prev.classList.remove('is-active');
+      prev.classList.add('is-leaving');
+      prev.setAttribute('aria-hidden', 'true');
+      leaveT = setTimeout(function () { prev.classList.remove('is-leaving'); }, FADE + 100);
+      cur = i;
+      depth();
+      slides[cur].classList.add('is-active');
+      slides[cur].removeAttribute('aria-hidden');
+      dots.forEach(function (d, k) {
+        if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      frame.setAttribute('aria-live', byUser ? 'polite' : 'off');
+      if (byUser) restart();
+    }
+    function running() { return !reduced && ready && !userPaused && visible && !hover && !kbFocus && !document.hidden; }
+    function restart() {
+      clearTimeout(timer);
+      var on = running();
+      frame.classList.toggle('is-run', on);
+      if (on) timer = setTimeout(function () { show(cur + 1, false); restart(); }, INTERVAL);
+    }
+
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k, true); }); });
+
+    if (btn) btn.addEventListener('click', function () {
+      userPaused = !userPaused;
+      btn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+      btn.querySelector('.lbl').textContent = userPaused ? 'スライドショーを再生' : 'スライドショーを一時停止';
+      btn.title = userPaused ? '再生' : '一時停止';
+      restart();
+    });
+
+    /* 指でなぞって切り替える（縦のスクロールはじゃましない） */
+    var pid = null, sx = 0, sy = 0;
+    frame.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pid = e.pointerId; sx = e.clientX; sy = e.clientY;
+    });
+    frame.addEventListener('pointerup', function (e) {
+      if (e.pointerId !== pid) return;
+      pid = null;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) show(cur + (dx < 0 ? 1 : -1), true);
+    });
+    frame.addEventListener('pointercancel', function () { pid = null; });
+
+    /* マウスが乗っている間・キーボードで点に移った間は止める */
+    wrap.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; restart(); } });
+    wrap.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; restart(); } });
+    wrap.addEventListener('focusin', function (e) {
+      var kb = false;
+      try { kb = e.target.matches(':focus-visible'); } catch (err) {}
+      if (kb && e.target !== btn) { kbFocus = true; restart(); }
+    });
+    wrap.addEventListener('focusout', function (e) {
+      if (!wrap.contains(e.relatedTarget)) { kbFocus = false; restart(); }
+    });
+
+    /* 画面の外・ほかのタブでは止める */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; restart(); }, { threshold: 0 }).observe(frame);
+    }
+    document.addEventListener('visibilitychange', restart);
+
+    /* オープニングが終わってから動き出す */
+    function begin() { if (ready) return; ready = true; restart(); }
+    if (window.__ikeOpDone) begin();
+    else document.addEventListener('ike:opening-end', function () { setTimeout(begin, 600); });
+  })();
+
+  /* ---------- ハンバーガーメニュー ---------- */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('globalnav');
+  function setOpen(open) {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  }
+  toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+
+  /* ---------- 今日の列に色を付ける（月曜 = 1列目） ---------- */
+  (function () {
+    var day = new Date().getDay();
+    var col = (day + 6) % 7 + 1;
+    document.querySelectorAll('.hours tr').forEach(function (tr) {
+      var cell = tr.children[col];
+      if (cell) cell.classList.add('is-today');
+    });
+    var head = document.querySelector('.hours thead .is-today');
+    if (head) head.insertAdjacentHTML('beforeend', '<span class="sr-only">（今日）</span>');
+  })();
+
+  /* ---------- スクロールで現れる・受付まわりのアニメーション ---------- */
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  var animEls = document.querySelectorAll('[data-anim]');
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    if (reduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach(function (el) { el.classList.add('is-in'); });
+      animEls.forEach(function (el) { el.classList.add('is-in', 'is-on'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+    revealEls.forEach(function (el) { io.observe(el); });
+
+    /* アニメーションは、半分以上見えている間だけ動く（画面の外では一時停止） */
+    var ioAnim = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        en.target.classList.toggle('is-on', en.isIntersecting);
+        if (en.isIntersecting) en.target.classList.add('is-in');
+      });
+    }, { threshold: 0.5 });
+    animEls.forEach(function (el) { ioAnim.observe(el); });
+  }
+  if (window.__ikeOpDone) start();
+  else document.addEventListener('ike:opening-end', function () { setTimeout(start, 300); });
+  setTimeout(start, 4500);
+
+  /* ---------- 横に流れる列 ----------
+     ・data-dir="left"（左へ）／"right"（右へ）、data-speed は1秒に進む px
+     ・中身を複製して輪にし、端まで行ったら気づかれないように最初へ戻す
+     ・指（マウス）でつかんで動かせる。離すと少しすべってから、また流れ始める
+     ・止まる条件：触れている／マウスが乗っている／中のボタンにキーボードで移った／一時停止ボタン／画面の外
+     ・動きを減らす設定のときは何もしない（ふつうの横スクロールのまま） */
+  var marquees = [];
+  function Marquee(root) {
+    var self = this;
+    var vp = root.querySelector('.mq-viewport');
+    var track = root.querySelector('.mq-track');
+    var section = root.closest('section') || root.parentNode;
+    var btn = section.querySelector('.mq-toggle');
+    var dir = root.getAttribute('data-dir') === 'right' ? 1 : -1;
+    var speed = parseFloat(root.getAttribute('data-speed')) || 22;
+    var originals = Array.prototype.slice.call(track.children);
+    var W = 0, x = 0, cur = 0, vel = 0, raf = 0, last = 0, resumeAt = 0;
+    var visible = false, userPaused = false, hover = false, focus = false, hold = false, ext = false;
+    var pid = null, mode = '', px = 0, py = 0, sx = 0, lmx = 0, lmt = 0, suppress = false;
+
+    root.classList.add('is-auto');
+    self.root = root;
+
+    function cloneSet() {
+      var frag = document.createDocumentFragment();
+      originals.forEach(function (el) {
+        var c = el.cloneNode(true);
+        c.classList.add('is-clone');
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelectorAll('a, button').forEach(function (f) { f.setAttribute('tabindex', '-1'); });
+        c.querySelectorAll('[id]').forEach(function (f) { f.removeAttribute('id'); });
+        frag.appendChild(c);
+      });
+      track.appendChild(frag);
+    }
+    function measure() {
+      track.querySelectorAll('.is-clone').forEach(function (c) { c.remove(); });
+      cloneSet();
+      var first = track.querySelector('.is-clone');
+      W = first.offsetLeft - originals[0].offsetLeft;
+      var need = Math.ceil(vp.clientWidth / Math.max(1, W));
+      for (var i = 1; i < need; i++) cloneSet();
+      x = norm(x);
+      render();
+    }
+    function norm(v) {
+      if (!W || focus) return v;
+      v = v % W;
+      if (v > 0) v -= W;
+      return v;
+    }
+    function render() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+    function running() { return visible && !userPaused && !hover && !focus && !hold && !ext && !document.hidden; }
+
+    function tick(now) {
+      raf = 0;
+      var dt = last ? Math.min(50, now - last) : 16;
+      last = now;
+      if (mode === 'drag') { last = 0; return; }
+      var want = (running() && now >= resumeAt) ? dir * speed : 0;
+      cur += (want - cur) * (1 - Math.exp(-dt / 400));     /* ゆっくり動きだし、ゆっくり止まる */
+      if (Math.abs(vel) > 0.005) { x += vel * dt; vel *= Math.pow(0.88, dt / 16); } else vel = 0;
+      x = norm(x + cur * dt / 1000);
+      render();
+      var waiting = running() && now < resumeAt;
+      if (want !== 0 || Math.abs(cur) > 0.3 || vel !== 0 || waiting) raf = requestAnimationFrame(tick);
+      else { cur = 0; last = 0; }
+    }
+    function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+    self.wake = wake;
+    self.hold = function (on) { ext = !!on; wake(); };
+
+    /* つかんで動かす */
+    vp.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pid = e.pointerId; px = e.clientX; py = e.clientY; sx = x;
+      mode = 'pending'; vel = 0; hold = true;
+      lmx = e.clientX; lmt = e.timeStamp;
+    });
+    vp.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== pid) return;
+      var dx = e.clientX - px, dy = e.clientY - py;
+      if (mode === 'pending') {
+        if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+          mode = 'drag';
+          root.classList.add('is-dragging');
+          try { vp.setPointerCapture(pid); } catch (err) {}
+        } else if (Math.abs(dy) > 10) { mode = ''; }
+      }
+      if (mode === 'drag') {
+        x = norm(sx + dx); render();
+        var d = e.timeStamp - lmt;
+        if (d > 0) vel = 0.7 * ((e.clientX - lmx) / d) + 0.3 * vel;
+        lmx = e.clientX; lmt = e.timeStamp;
+      }
+    });
+    function up(e) {
+      if (e.pointerId !== pid) return;
+      if (mode === 'drag') {
+        suppress = true;
+        setTimeout(function () { suppress = false; }, 0);
+        if (e.timeStamp - lmt > 90) vel = 0;              /* 止めてから離したときは、すべらせない */
+        vel = Math.max(-1.6, Math.min(1.6, vel));
+      } else vel = 0;
+      root.classList.remove('is-dragging');
+      mode = ''; pid = null; hold = false;
+      resumeAt = performance.now() + 2000;                /* 離してから2秒たったら、また流れる */
+      wake();
+    }
+    vp.addEventListener('pointerup', up);
+    vp.addEventListener('pointercancel', up);
+    vp.addEventListener('lostpointercapture', function (e) { if (e.pointerId === pid) up(e); });
+    root.addEventListener('click', function (e) {
+      if (suppress) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    vp.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    /* マウスが乗っている間は止める */
+    vp.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; wake(); } });
+    vp.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; wake(); } });
+
+    /* キーボードで中のボタンに移ったら止めて、見える位置まで寄せる */
+    root.addEventListener('focusin', function (e) {
+      focus = true;
+      var item = e.target.closest('.mq-track > *');
+      if (item) {
+        var pad = 28;
+        var left = item.offsetLeft + x, right = left + item.offsetWidth;
+        if (left < pad) x += pad - left;
+        else if (right > vp.clientWidth - pad) x -= right - (vp.clientWidth - pad);
+        render();
+      }
+      wake();
+    });
+    root.addEventListener('focusout', function (e) {
+      if (!root.contains(e.relatedTarget)) {
+        focus = false;
+        /* 輪の範囲に戻す（見た目は変わらない） */
+        x = norm(x); render(); wake();
+      }
+    });
+
+    /* 一時停止ボタン */
+    if (btn) {
+      btn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        btn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+        btn.querySelector('.lbl').textContent = userPaused ? '再生' : '一時停止';
+        btn.title = userPaused ? '再生' : '一時停止';
+        wake();
+      });
+    }
+
+    /* 画面の外では止める */
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      wake();
+    }).observe(root);
+    document.addEventListener('visibilitychange', wake);
+
+    var rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(measure, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
+  }
+  if (!reduced) {
+    document.querySelectorAll('.marquee').forEach(function (el) {
+      var m = new Marquee(el);
+      el.__mq = m;
+      marquees.push(m);
+    });
+  }
+
+  /* ---------- 下から出てくる小窓 ---------- */
+  var sheet = document.getElementById('sheet');
+  var sheetBody = sheet.querySelector('.sheet-body');
+  var lastFocus = null;
+  function openSheet(content, label, kind) {
+    lastFocus = document.activeElement;
+    sheet.className = 'sheet' + (kind ? ' ' + kind : '');
+    sheetBody.innerHTML = '';
+    sheetBody.appendChild(content);
+    sheet.setAttribute('aria-label', label || 'くわしく見る');
+    if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', '');
+    html.style.overflow = 'hidden';
+    requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add('is-shown'); }); });
+  }
+  function closeSheet() {
+    if (!sheet.open) return;
+    sheet.classList.remove('is-shown');
+    setTimeout(function () {
+      if (typeof sheet.close === 'function') sheet.close(); else sheet.removeAttribute('open');
+    }, reduced ? 0 : 300);
+  }
+  sheet.addEventListener('close', function () {
+    sheet.classList.remove('is-shown');
+    sheetBody.innerHTML = '';                 /* 動画も止まる */
+    html.style.overflow = '';
+    marquees.forEach(function (m) { if (m.sheetHold) { m.sheetHold = false; m.hold(false); } });
+    if (lastFocus && lastFocus.focus && !lastFocus.closest('.is-clone')) lastFocus.focus();
+  });
+  sheet.addEventListener('cancel', function (e) { e.preventDefault(); closeSheet(); });
+  sheet.addEventListener('click', function (e) {
+    if (e.target === sheet || e.target.closest('.sheet-close') || e.target.closest('.md-back')) closeSheet();
+  });
+  function holdMarqueeOf(el) {
+    var mq = el.closest('.marquee');
+    if (mq && mq.__mq) { mq.__mq.sheetHold = true; mq.__mq.hold(true); }
+  }
+
+  /* ---------- 当院のようす ----------
+     data-fac="zoom" … 押すと大きな写真と説明（A案）
+     data-fac="flip" … 押すと写真の上に説明がうっすら浮かぶ（B案）
+     data-fac="sync" … 真ん中に来た写真の説明が、列の下に入れ替わりで出る。押すと大きな写真（C案） */
+  (function () {
+    var sec = document.getElementById('facility');
+    if (!sec) return;
+    var mode = sec.getAttribute('data-fac') || 'zoom';
+    var track = sec.querySelector('.mq-track');
+    var mq = sec.querySelector('.marquee');
+    function zoom(b) {
+      var box = document.createElement('div');
+      var name = b.querySelector('.fac-name').textContent;
+      box.innerHTML = '<div class="sheet-photo"><img alt="" width="' + b.dataset.w + '" height="' + b.dataset.h + '"></div><h3></h3><p></p>';
+      box.querySelector('img').src = b.dataset.big;
+      box.querySelector('img').alt = b.querySelector('img').alt;
+      box.querySelector('h3').textContent = name;
+      box.querySelector('p').textContent = b.querySelector('.fac-txt').textContent;
+      holdMarqueeOf(b);
+      openSheet(box, name);
+    }
+    track.addEventListener('click', function (e) {
+      var b = e.target.closest('.fac-btn');
+      if (!b) return;
+      if (mode !== 'flip') { zoom(b); return; }
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      track.querySelectorAll('.fac-btn[aria-expanded="true"]').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (mq && mq.__mq) mq.__mq.hold(open);            /* 説明を読んでいる間は止める */
+    });
+    if (mode === 'flip') {
+      track.querySelectorAll('.fac-btn').forEach(function (b) { if (!b.closest('.is-clone')) b.setAttribute('aria-expanded', 'false'); });
+    }
+    if (mode === 'sync') {
+      var out = sec.querySelector('.fac-sync');
+      var vp = sec.querySelector('.mq-viewport');
+      var now = null;
+      var check = function () {
+        var r = vp.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        var mid = r.left + r.width / 2, best = null, bd = 1e9;
+        track.querySelectorAll('.fac-item').forEach(function (it) {
+          var b = it.getBoundingClientRect();
+          var d = Math.abs(b.left + b.width / 2 - mid);
+          if (d < bd) { bd = d; best = it; }
+        });
+        if (!best || best === now) return;
+        if (now) now.classList.remove('is-center');
+        now = best;
+        best.classList.add('is-center');
+        var name = best.querySelector('.fac-name').textContent;
+        if (out.getAttribute('data-name') === name) return;
+        out.setAttribute('data-name', name);
+        out.classList.remove('is-show');
+        void out.offsetWidth;                            /* 入れ替わるたびに、うっすら浮かび上がる */
+        out.querySelector('.fac-sync-name').textContent = name;
+        out.querySelector('.fac-sync-txt').textContent = best.querySelector('.fac-txt').textContent;
+        out.classList.add('is-show');
+      };
+      setInterval(function () { if (!document.hidden) check(); }, 250);
+      vp.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('load', check);
+      check();
+    }
+  })();
+
+  /* ---------- できること：押すと、くわしい内容がうっすらと浮かび上がる ---------- */
+  (function () {
+    var sec = document.getElementById('menu');
+    if (!sec) return;
+    var mode = sec.getAttribute('data-detail') || 'inline';
+    var panel = document.getElementById('menu-detail');
+    var currentKey = '';
+    function contentOf(key) {
+      var tpl = sec.querySelector('template[data-menu="' + key + '"]');
+      return tpl ? tpl.content.cloneNode(true) : null;
+    }
+    function mark(key) {
+      sec.querySelectorAll('.menu-card').forEach(function (c) {
+        var on = c.getAttribute('data-key') === key;
+        c.classList.toggle('is-current', on);
+        if (!c.closest('.is-clone')) c.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+    }
+    function closePanel() {
+      currentKey = '';
+      panel.hidden = true;
+      panel.innerHTML = '';
+      mark('');
+      var mq = sec.querySelector('.marquee');
+      if (mq && mq.__mq) mq.__mq.hold(false);
+    }
+    sec.addEventListener('click', function (e) {
+      var card = e.target.closest('.menu-card');
+      if (card) {
+        var key = card.getAttribute('data-key');
+        var c = contentOf(key);
+        if (!c) return;
+        if (mode === 'inline') {
+          if (key === currentKey) { closePanel(); return; }
+          currentKey = key;
+          panel.innerHTML = '<button class="md-close" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+          panel.appendChild(c);
+          panel.hidden = false;
+          mark(key);
+          var mq = sec.querySelector('.marquee');
+          if (mq && mq.__mq) mq.__mq.hold(true);         /* 見ている間は列を止める */
+          var r = panel.getBoundingClientRect();
+          if (r.bottom > window.innerHeight - 66) {
+            window.scrollBy({ top: r.bottom - window.innerHeight + 88, behavior: reduced ? 'auto' : 'smooth' });
+          }
+        } else {
+          var box = document.createElement('div');
+          box.className = 'md';
+          var ttl = card.querySelector('.ttl').textContent;
+          if (mode === 'page') {
+            /* 詳しいページ（未制作）に移ったように見せる。上に「トップ ＞ 診療案内」の道しるべとアイコン */
+            box.insertAdjacentHTML('afterbegin', '<p class="md-crumb fx" style="--i:0">トップ ＞ 診療案内 ＞ ' + ttl + '</p>');
+            var ic = card.querySelector('.menu-icon').cloneNode(true);
+            ic.setAttribute('style', card.getAttribute('style') + '; --i:0');
+            ic.classList.add('fx');
+            box.appendChild(ic);
+          }
+          box.appendChild(c);
+          if (mode === 'page') {
+            /* ページの中にも受付ボタン（下部の固定バーが隠れるため） */
+            box.insertAdjacentHTML('beforeend', '<a class="md-cta" href="https://ikejibi.mdja.jp/" target="_blank" rel="noopener">Web受付はこちら</a><button class="md-back" type="button">← トップにもどる</button>');
+          }
+          holdMarqueeOf(card);
+          openSheet(box, ttl, mode === 'page' ? 'is-page' : '');
+        }
+        return;
+      }
+      if (e.target.closest('.md-close')) closePanel();
+    });
+  })();
+
+  /* ---------- いけぞうチャンネル：3Dスクロール ----------
+     ・pos は「何番目の動画が真ん中か」（小数）。真ん中からの距離 d で、位置・大きさ・傾き・薄さを決める
+     ・5秒ごとに1つ進む。ショート動画とふつうの動画は、同時に動かないよう半分ずらす
+     ・となりの動画を押すと真ん中に来る。真ん中の動画を押すと再生する
+     ・ショート動画は指で左右に動かせる。縦の列は、ページのスクロールをじゃましないよう指では動かさない（マウスなら可）
+     ・止まる条件：触れている／マウスが乗っている／キーボードで移った／一時停止ボタン／画面の外／小窓が開いている */
+  var reels = [];
+  function Reel(root) {
+    var self = this;
+    var vertical = root.getAttribute('data-axis') === 'y';
+    var items = Array.prototype.slice.call(root.children);
+    var n = items.length;
+    var parts = items.map(function (li) {
+      return { li: li, btn: li.querySelector('.yt-btn'), thumb: li.querySelector('.yt-thumb'), ttl: li.querySelector('.yt-ttl'), mini: li.querySelector('.yt-mini') };
+    });
+    var pos = 0, target = 0, raf = 0, last = 0, size = 0, resumeAt = 0;
+    var visible = false, hover = false, focus = false;
+    var pid = null, mode = '', px = 0, py = 0, sp = 0, lp = 0, lt = 0, vel = 0, suppress = false;
+    var far = Math.min(2, n / 2);                          /* これより遠い動画は見えない */
+    root.classList.add('is-3d');
+
+    function wrap(v) { v = ((v % n) + n) % n; return v > n / 2 ? v - n : v; }
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    function measure() {
+      var t = parts[0].thumb;
+      size = vertical ? t.offsetHeight * 0.784 : t.offsetWidth * 0.8;   /* となりの動画までの距離 */
+      render();
+    }
+    function render() {
+      parts.forEach(function (p, i) {
+        var d = wrap(i - pos), a = Math.abs(d), s = d < 0 ? -1 : 1;
+        var near = Math.min(a, 1), out = Math.max(0, a - 1);
+        var shift = s * (near + out * 0.55) * size;
+        var scale = 1 - (vertical ? 0.16 : 0.2) * near - 0.14 * out;
+        var side = vertical ? 0.55 : 0.75;
+        var op = a <= 1 ? 1 - (1 - side) * a : side * clamp((far - a) / (far - 1));
+        p.thumb.style.transform = vertical
+          ? 'perspective(420px) translate3d(0,' + shift.toFixed(2) + 'px,0) rotateX(' + (-s * near * 16).toFixed(2) + 'deg) scale(' + scale.toFixed(4) + ')'
+          : 'perspective(560px) translate3d(' + shift.toFixed(2) + 'px,0,0) rotateY(' + (-s * near * 34).toFixed(2) + 'deg) scale(' + scale.toFixed(4) + ')';
+        p.thumb.style.opacity = op.toFixed(3);
+        p.thumb.style.pointerEvents = op < 0.1 ? 'none' : '';
+        p.li.style.zIndex = String(100 - Math.round(a * 10));
+        p.li.classList.toggle('is-center', a < 0.5);
+        p.ttl.style.opacity = clamp(1 - a * 2.4).toFixed(3);
+        if (vertical) {
+          p.ttl.style.transform = 'translate3d(0,' + shift.toFixed(2) + 'px,0)';
+          p.mini.style.transform = 'translate3d(0,' + (shift + (d > 0 ? 11 * near : 0)).toFixed(2) + 'px,0)';   /* 下の題名は、真ん中の題名（3行）とくっつかないよう少し下げる */
+          p.mini.style.opacity = (0.75 * clamp(1 - Math.abs(a - 1) * 2.4)).toFixed(3);
+        }
+      });
+    }
+    function tick(now) {
+      raf = 0;
+      var dt = last ? Math.min(50, now - last) : 16;
+      last = now;
+      if (mode === 'drag') { last = 0; return; }
+      pos += (target - pos) * (1 - Math.exp(-dt / 170));
+      if (Math.abs(target - pos) < 0.002) {
+        target = ((target % n) + n) % n;
+        pos = target; last = 0;
+        render();
+        return;
+      }
+      render();
+      raf = requestAnimationFrame(tick);
+    }
+    function go(t) {
+      target = t;
+      if (reduced) { target = ((t % n) + n) % n; pos = target; render(); return; }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    function goTo(i) { target = Math.round(target); go(target + wrap(i - target)); }
+    function rest(ms) { resumeAt = performance.now() + ms; }
+
+    self.canStep = function () {
+      return visible && !hover && !focus && !mode && performance.now() >= resumeAt;
+    };
+    self.next = function () { go(Math.round(target) + 1); };
+
+    /* つかんで動かす */
+    root.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' ? e.button !== 0 : vertical) return;
+      pid = e.pointerId; px = e.clientX; py = e.clientY; sp = pos;
+      mode = 'pending'; vel = 0; lp = vertical ? e.clientY : e.clientX; lt = e.timeStamp;
+    });
+    root.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== pid || !mode) return;
+      var dx = e.clientX - px, dy = e.clientY - py;
+      var main = vertical ? dy : dx, cross = vertical ? dx : dy;
+      if (mode === 'pending') {
+        if (Math.abs(main) > 6 && Math.abs(main) > Math.abs(cross)) {
+          mode = 'drag';
+          root.classList.add('is-dragging');
+          try { root.setPointerCapture(pid); } catch (err) {}
+        } else if (Math.abs(cross) > 10) { mode = ''; pid = null; return; }
+      }
+      if (mode === 'drag') {
+        pos = sp - main / size;
+        var c = vertical ? e.clientY : e.clientX, d = e.timeStamp - lt;
+        if (d > 0) vel = 0.7 * ((c - lp) / d) + 0.3 * vel;
+        lp = c; lt = e.timeStamp;
+        render();
+      }
+    });
+    function up(e) {
+      if (e.pointerId !== pid) return;
+      var was = mode;
+      mode = ''; pid = null;
+      root.classList.remove('is-dragging');
+      rest(5000);
+      if (was !== 'drag') return;
+      suppress = true;
+      setTimeout(function () { suppress = false; }, 0);
+      if (e.timeStamp - lt > 90) vel = 0;
+      var throwBy = Math.max(-0.9, Math.min(0.9, -vel * 1.1));   /* 勢いよく払うと、1つ先まで回る */
+      go(Math.round(pos + throwBy));
+    }
+    root.addEventListener('pointerup', up);
+    root.addEventListener('pointercancel', up);
+    root.addEventListener('lostpointercapture', up);
+    root.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    /* となりの動画を押したら、再生せずに真ん中へ */
+    root.addEventListener('click', function (e) {
+      if (suppress) { e.preventDefault(); e.stopPropagation(); return; }
+      var li = e.target.closest('li');
+      if (!li) return;
+      var i = items.indexOf(li);
+      if (Math.abs(wrap(i - Math.round(target))) > 0.5) {
+        e.preventDefault(); e.stopPropagation();
+        rest(6000);
+        goTo(i);
+      }
+    }, true);
+
+    root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
+    root.addEventListener('focusin', function (e) {
+      var kb = false;
+      try { kb = e.target.matches(':focus-visible'); } catch (err) {}
+      if (!kb) return;
+      focus = true;
+      var li = e.target.closest('li');
+      if (li) goTo(items.indexOf(li));
+    });
+    root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) focus = false; });
+
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.5 }).observe(root);
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    measure();
+  }
+  document.querySelectorAll('.reel').forEach(function (el) {
+    if (el.children.length < 3 || !('IntersectionObserver' in window)) return;   /* 3本より少ないときは、ふつうの並びのまま */
+    reels.push(new Reel(el));
+  });
+  (function () {
+    var btn = document.querySelector('#youtube .mq-toggle');
+    var paused = false, turn = 0;
+    if (!reels.length || reduced) return;
+    if (btn) btn.addEventListener('click', function () {
+      paused = !paused;
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      btn.querySelector('.lbl').textContent = paused ? '再生' : '一時停止';
+      btn.title = paused ? '再生' : '一時停止';
+    });
+    setInterval(function () {
+      turn = (turn + 1) % reels.length;
+      if (paused || document.hidden || sheet.open) return;
+      if (reels[turn].canStep()) reels[turn].next();
+    }, 5000 / reels.length);
+  })();
+
+  /* ---------- いけぞうチャンネル：押すとページの中で再生する ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.yt-btn');
+    if (!b) return;
+    var vid = b.getAttribute('data-vid');
+    var kind = b.getAttribute('data-kind') === 'short' ? 'is-short' : 'is-wide';
+    var title = b.querySelector('.yt-ttl').textContent;
+    var box = document.createElement('div');
+    box.innerHTML = '<div class="player ' + kind + '"><iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><h3></h3><a class="u-link" target="_blank" rel="noopener">YouTubeで見る</a>';
+    var f = box.querySelector('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&playsinline=1&rel=0';
+    f.title = title;
+    box.querySelector('h3').textContent = title;
+    box.querySelector('a').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(vid);
+    holdMarqueeOf(b);
+    openSheet(box, title);
+  });
+  /* サムネイルが無いとき（大きい画像が作られていない動画）は、小さい画像に切り替える */
+  document.querySelectorAll('.yt-thumb img').forEach(function (img) {
+    function fallback() {
+      if (img.dataset.fb) return;
+      img.dataset.fb = '1';
+      img.src = img.src.replace(/\/[a-z]+default\.jpg$/, '/hqdefault.jpg');
+    }
+    img.addEventListener('error', fallback);
+    img.addEventListener('load', function () { if (img.naturalWidth === 120) fallback(); });
+  });
+
+  /* ---------- いけぞう：ボタンの上を、スクロールに合わせて歩く（v4 と同じ） ---------- */
+  (function () {
+    var walker = document.querySelector('.walker');
+    if (!walker) return;
+    var body = walker.querySelector('.walker-x');
+    var dir = walker.querySelector('.walker-dir');
+    var step = walker.querySelector('.walker-step');
+    var minX = 0, maxX = 0, x = 0, target = 0;
+    var dist = 0, amp = 0, edge = '', raf = 0, last = 0;
+    var lastY = window.scrollY;
+    var STRIDE = 10;
+
+    function measure() {
+      var pad = parseFloat(getComputedStyle(html).getPropertyValue('--h-2')) || 14;
+      minX = pad;
+      maxX = Math.max(pad, walker.clientWidth - body.offsetWidth - pad);
+    }
+    function goal() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var y = window.scrollY;
+      var p = max <= 1 ? 0 : y <= 1 ? 0 : y >= max - 1 ? 1 : y / max;
+      return minX + p * (maxX - minX);
+    }
+    function edgeOf(v) { return v <= minX + 0.01 ? 'left' : v >= maxX - 0.01 ? 'right' : ''; }
+    function render() {
+      body.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      var s = Math.sin(Math.PI * dist / STRIDE);
+      step.style.transform = amp < 0.01 ? '' :
+        'translateY(' + (-3.5 * amp * Math.abs(s)).toFixed(2) + 'px) rotate(' + (7 * amp * s).toFixed(2) + 'deg)';
+    }
+    function happy() {
+      body.classList.remove('is-happy');
+      void body.offsetWidth;
+      body.classList.add('is-happy');
+    }
+    body.addEventListener('animationend', function (e) {
+      if (e.animationName === 'ikeHeart') body.classList.remove('is-happy');
+    });
+    function tick(now) {
+      var dt = last ? Math.min(64, now - last) : 16;
+      last = now;
+      var dx = (target - x) * (1 - Math.exp(-dt / 110));
+      if (Math.abs(target - x) < 0.3) dx = target - x;
+      x += dx;
+      dist += Math.abs(dx);
+      var moving = Math.abs(dx) > 0.05;
+      amp += ((moving ? 1 : 0) - amp) * (1 - Math.exp(-dt / 90));
+      var e = edgeOf(x);
+      if (e && e !== edge) happy();
+      edge = e;
+      if (moving || amp > 0.01) { render(); raf = requestAnimationFrame(tick); }
+      else { amp = 0; render(); raf = 0; last = 0; }
+    }
+    function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+    function onScroll() {
+      var y = window.scrollY;
+      if (Math.abs(y - lastY) >= 1) { dir.classList.toggle('is-left', y < lastY); lastY = y; }
+      target = goal();
+      if (!reduced) wake();
+    }
+    function onResize() {
+      measure();
+      target = goal();
+      if (reduced) { x = minX; render(); return; }
+      wake();
+    }
+    measure();
+    if (reduced) { x = minX; render(); window.addEventListener('resize', onResize); return; }
+    x = target = goal();
+    edge = edgeOf(x);
+    render();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('load', onResize);
+  })();
+})();
+</script>
+
+</body>
+</html>
