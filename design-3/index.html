@@ -600,11 +600,13 @@ p, li, dt, dd, h1, h2, h3, figcaption, th, td{ word-break:auto-phrase; }   /* �
 }
 .mq-track > *{ flex:0 0 auto; scroll-snap-align:start; }
 .marquee.is-auto .mq-viewport{
-  overflow:hidden;
+  position:relative;
+  overflow-x:auto; overflow-y:hidden;            /* 指での横スクロールは、ブラウザに任せる */
   scroll-snap-type:none;
-  touch-action:pan-y;            /* 縦のスクロールはそのまま、横の動きはこちらで受け取る */
+  touch-action:manipulation;
   cursor:grab;
 }
+.mq-run{ position:absolute; left:0; top:0; height:1px; pointer-events:none; }   /* 長い空の帯。幅は JS で決める */
 .marquee.is-auto .mq-track{ will-change:transform; user-select:none; -webkit-user-select:none; }
 .marquee.is-auto img{ -webkit-user-drag:none; pointer-events:none; }
 .marquee.is-dragging .mq-viewport{ cursor:grabbing; }
@@ -2707,11 +2709,18 @@ body{ background:var(--cream); }
 
   /* ---------- 横に流れる列 ----------
      ・data-dir="left"（左へ）／"right"（右へ）、data-speed は1秒に進む px
-     ・中身を複製して輪にし、端まで行ったら気づかれないように最初へ戻す
-     ・指（マウス）でつかんで動かせる。離すと少しすべってから、また流れ始める
+     ・指での操作は、スマホ本来の横スクロールに任せる（勢いのつき方や、縦と横の見分けが、ほかのページと同じになる）
+     ・自動で流れる分は transform（T）、指で動かした分は scrollLeft（S）。見えている位置は S − T
+     ・中身を前後に複製して輪にし、1周したら気づかれないように T を1周分ずらす。
+       指が端に当たらないよう、とても長い空の帯（.mq-run）の真ん中から始める
+     ・指を離して止まったら、近くのカードを真ん中に寄せる。6秒たったら、また流れ始める
+     ・マウスは、つかんで動かせる。トラックパッドの横スクロールも使える
      ・止まる条件：触れている／マウスが乗っている／中のボタンにキーボードで移った／一時停止ボタン／画面の外
      ・動きを減らす設定のときは何もしない（ふつうの横スクロールのまま） */
   var marquees = [];
+  var byKey = false;                                      /* 最後の操作がキーボードか */
+  document.addEventListener('keydown', function () { byKey = true; }, true);
+  document.addEventListener('pointerdown', function () { byKey = false; }, true);
   function Marquee(root) {
     var self = this;
     var vp = root.querySelector('.mq-viewport');
@@ -2721,16 +2730,23 @@ body{ background:var(--cream); }
     var dir = root.getAttribute('data-dir') === 'right' ? 1 : -1;
     var speed = parseFloat(root.getAttribute('data-speed')) || 22;
     var originals = Array.prototype.slice.call(track.children);
-    var W = 0, x = 0, cur = 0, vel = 0, raf = 0, last = 0, resumeAt = 0;
+    var n = originals.length;
+    var SPARE = 900;                                      /* 速く払っても切れ目が見えないように、左右に余分に並べておく幅 */
+    var pitch = 0, W = 0, pre = 0, post = 0, vw = 0, mid = 0;   /* カード1枚分／1周分／前後に足した組の数 */
+    var S = 0, T = 0, cur = 0, vel = 0, raf = 0, last = 0, resumeAt = 0, glide = null;
     var visible = false, userPaused = false, hover = false, focus = false, hold = false, ext = false;
+    var finger = false, moved = false, byTouch = false, s0 = 0, idle = 0, later = 0;
     var pid = null, mode = '', px = 0, py = 0, sx = 0, lmx = 0, lmt = 0, suppress = false;
 
     root.classList.add('is-auto');
     self.root = root;
+    var run = document.createElement('div');
+    run.className = 'mq-run';
+    vp.appendChild(run);
 
-    function cloneSet() {
+    function sets(k) {
       var frag = document.createDocumentFragment();
-      originals.forEach(function (el) {
+      for (var i = 0; i < k; i++) originals.forEach(function (el) {
         var c = el.cloneNode(true);
         c.classList.add('is-clone');
         c.setAttribute('aria-hidden', 'true');
@@ -2738,50 +2754,130 @@ body{ background:var(--cream); }
         c.querySelectorAll('[id]').forEach(function (f) { f.removeAttribute('id'); });
         frag.appendChild(c);
       });
-      track.appendChild(frag);
+      return frag;
     }
     function measure() {
-      track.querySelectorAll('.is-clone').forEach(function (c) { c.remove(); });
-      cloneSet();
-      var first = track.querySelector('.is-clone');
-      W = first.offsetLeft - originals[0].offsetLeft;
-      var need = Math.ceil(vp.clientWidth / Math.max(1, W));
-      for (var i = 1; i < need; i++) cloneSet();
-      x = norm(x);
-      render();
+      var w = vp.clientWidth;
+      if (!w || n < 2) return;
+      var q = W ? (S - T) / pitch - pre * n : 0;          /* いま何枚目が真ん中か */
+      var card = parseFloat(getComputedStyle(originals[0]).width);
+      vw = w;
+      pitch = card + (parseFloat(getComputedStyle(track).columnGap) || 0);
+      W = pitch * n;
+      var side = (w - card) / 2;
+      var a = Math.ceil(0.5 + (side + SPARE) / W);
+      var b = Math.max(Math.ceil(0.5 + (w - side + SPARE) / W), Math.ceil(1 + (w - side) / W)) - 1;
+      if (a !== pre || b !== post) {
+        track.querySelectorAll('.is-clone').forEach(function (c) { c.remove(); });
+        track.insertBefore(sets(a), originals[0]);
+        track.appendChild(sets(b));
+        pre = a; post = b;
+      }
+      mid = Math.round(W * 12);
+      run.style.width = (mid * 2 + w) + 'px';
+      vp.scrollLeft = mid;
+      S = vp.scrollLeft;
+      T = S - (pre * n + q) * pitch;
+      glide = null;
+      wrap(); render();
     }
-    function norm(v) {
-      if (!W || focus) return v;
-      v = v % W;
-      if (v > 0) v -= W;
-      return v;
+    function wrap() {                                     /* 1周分ずらす（見た目は変わらない） */
+      if (focus || !W) return;
+      var k = Math.floor((S - T - (pre - 0.5) * W) / W);
+      if (k) T += k * W;
     }
-    function render() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
-    function running() { return visible && !userPaused && !hover && !focus && !hold && !ext && !document.hidden; }
+    function render() { track.style.transform = 'translate3d(' + T.toFixed(2) + 'px,0,0)'; }
+    function running() {
+      return visible && !userPaused && !hover && !focus && !hold && !ext && !finger && !moved && !glide && !document.hidden;
+    }
 
     function tick(now) {
       raf = 0;
       var dt = last ? Math.min(50, now - last) : 16;
       last = now;
       if (mode === 'drag') { last = 0; return; }
+      if (glide) {                                        /* カードを真ん中に寄せる */
+        if (!glide.t) glide.t = now;
+        var u = Math.min(1, (now - glide.t) / glide.ms);
+        T = S - (glide.from + (glide.to - glide.from) * (1 - Math.pow(1 - u, 3)));
+        if (u >= 1) { glide = null; wrap(); }
+        render();
+        raf = requestAnimationFrame(tick);
+        return;
+      }
       var want = (running() && now >= resumeAt) ? dir * speed : 0;
       cur += (want - cur) * (1 - Math.exp(-dt / 400));     /* ゆっくり動きだし、ゆっくり止まる */
-      if (Math.abs(vel) > 0.005) { x += vel * dt; vel *= Math.pow(0.88, dt / 16); } else vel = 0;
-      x = norm(x + cur * dt / 1000);
-      render();
-      var waiting = running() && now < resumeAt;
-      if (want !== 0 || Math.abs(cur) > 0.3 || vel !== 0 || waiting) raf = requestAnimationFrame(tick);
+      if (Math.abs(vel) > 0.005) { T += vel * dt; vel *= Math.pow(0.88, dt / 16); } else vel = 0;
+      T += cur * dt / 1000;
+      wrap(); render();
+      if (want !== 0 || Math.abs(cur) > 0.3 || vel !== 0) raf = requestAnimationFrame(tick);
       else { cur = 0; last = 0; }
     }
     function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+    function resume(ms) {
+      resumeAt = performance.now() + ms;
+      clearTimeout(later);
+      later = setTimeout(wake, ms + 30);
+    }
+    function glideTo(p) {
+      var from = S - T;
+      cur = 0; vel = 0;
+      if (Math.abs(p - from) < 0.5) return;
+      glide = { from: from, to: p, t: 0, ms: Math.min(520, 280 + Math.abs(p - from)) };
+      wake();
+    }
     self.wake = wake;
     self.hold = function (on) { ext = !!on; wake(); };
 
-    /* つかんで動かす */
+    /* 指：動かすのはブラウザ。ここでは、触れている間は流れを止め、止まったら真ん中に寄せるだけ */
+    vp.addEventListener('touchstart', function () {
+      finger = true; byTouch = true;
+      glide = null; cur = 0; vel = 0;
+      clearTimeout(idle);
+      s0 = vp.scrollLeft;
+    }, { passive: true });
+    function lift(e) {
+      if (e.targetTouches && e.targetTouches.length) return;
+      finger = false;
+      clearTimeout(idle);
+      if (moved) idle = setTimeout(rest, 90);
+      else resume(1200);                                  /* 縦にスクロールしただけ・押しただけ */
+    }
+    vp.addEventListener('touchend', lift, { passive: true });
+    vp.addEventListener('touchcancel', lift, { passive: true });
+    vp.addEventListener('wheel', function () { byTouch = false; }, { passive: true });
+    vp.addEventListener('scroll', function () {
+      var s = vp.scrollLeft;
+      if (Math.abs(s - S) < 0.5) return;                  /* 自分で動かした分 */
+      S = s; moved = true; cur = 0;
+      var t = T;
+      wrap();
+      if (T !== t) render();
+      clearTimeout(idle);
+      idle = setTimeout(rest, 120);
+    }, { passive: true });
+    function rest() {                                     /* 横スクロールが止まった */
+      if (finger) return;                                 /* 指を離したときに、もう一度呼ばれる */
+      var d = S - s0, p = S - T;
+      moved = false;
+      if (Math.abs(S - mid) > W * 4) {                    /* 長い帯の真ん中に戻しておく（見た目は変わらない） */
+        vp.scrollLeft = mid;
+        S = vp.scrollLeft; T = S - p;
+        render();
+      }
+      if (byTouch && !focus) {
+        /* 少し動かしただけでも、動かした向きの次のカードへ進みやすくする */
+        var lean = Math.abs(d) < pitch * 0.12 ? 0 : Math.abs(d) < pitch ? 0.36 : 0.1;
+        glideTo(Math.round(p / pitch + (d < 0 ? -lean : lean)) * pitch);
+      }
+      resume(6000);
+    }
+
+    /* マウス：つかんで動かす */
     vp.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      pid = e.pointerId; px = e.clientX; py = e.clientY; sx = x;
-      mode = 'pending'; vel = 0; hold = true;
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      pid = e.pointerId; px = e.clientX; py = e.clientY; sx = T;
+      mode = 'pending'; vel = 0; hold = true; glide = null; byTouch = false;
       lmx = e.clientX; lmt = e.timeStamp;
     });
     vp.addEventListener('pointermove', function (e) {
@@ -2795,7 +2891,7 @@ body{ background:var(--cream); }
         } else if (Math.abs(dy) > 10) { mode = ''; }
       }
       if (mode === 'drag') {
-        x = norm(sx + dx); render();
+        T = sx + dx; wrap(); render();
         var d = e.timeStamp - lmt;
         if (d > 0) vel = 0.7 * ((e.clientX - lmx) / d) + 0.3 * vel;
         lmx = e.clientX; lmt = e.timeStamp;
@@ -2811,12 +2907,12 @@ body{ background:var(--cream); }
       } else vel = 0;
       root.classList.remove('is-dragging');
       mode = ''; pid = null; hold = false;
-      resumeAt = performance.now() + 2000;                /* 離してから2秒たったら、また流れる */
+      resume(2000);
       wake();
     }
     vp.addEventListener('pointerup', up);
     vp.addEventListener('pointercancel', up);
-    vp.addEventListener('lostpointercapture', function (e) { if (e.pointerId === pid) up(e); });
+    vp.addEventListener('lostpointercapture', up);
     root.addEventListener('click', function (e) {
       if (suppress) { e.preventDefault(); e.stopPropagation(); }
     }, true);
@@ -2826,24 +2922,22 @@ body{ background:var(--cream); }
     vp.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; wake(); } });
     vp.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; wake(); } });
 
-    /* キーボードで中のボタンに移ったら止めて、見える位置まで寄せる */
+    /* キーボードで中のボタンに移ったら止めて、そのカードを真ん中に寄せる */
     root.addEventListener('focusin', function (e) {
+      var item = byKey && e.target.closest('.mq-track > *');
+      var i = item ? originals.indexOf(item) : -1;
+      if (i < 0) return;
       focus = true;
-      var item = e.target.closest('.mq-track > *');
-      if (item) {
-        var pad = 28;
-        var left = item.offsetLeft + x, right = left + item.offsetWidth;
-        if (left < pad) x += pad - left;
-        else if (right > vp.clientWidth - pad) x -= right - (vp.clientWidth - pad);
-        render();
-      }
-      wake();
+      requestAnimationFrame(function () {
+        if (!focus) return;
+        S = vp.scrollLeft;
+        glideTo((pre * n + i) * pitch);
+      });
     });
     root.addEventListener('focusout', function (e) {
-      if (!root.contains(e.relatedTarget)) {
-        focus = false;
-        /* 輪の範囲に戻す（見た目は変わらない） */
-        x = norm(x); render(); wake();
+      if (focus && !root.contains(e.relatedTarget)) {
+        focus = false; glide = null;
+        wrap(); render(); wake();
       }
     });
 
@@ -2865,9 +2959,12 @@ body{ background:var(--cream); }
     }).observe(root);
     document.addEventListener('visibilitychange', wake);
 
+    /* 幅が変わったときだけ測り直す（スマホのアドレスバーが出入りするときは、高さしか変わらない） */
     var rt = 0;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(measure, 150); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { if (vp.clientWidth !== vw) measure(); }, 150);
+    });
     measure();
   }
   if (!reduced) {
@@ -2904,7 +3001,7 @@ body{ background:var(--cream); }
     sheetBody.innerHTML = '';                 /* 動画も止まる */
     html.style.overflow = '';
     marquees.forEach(function (m) { if (m.sheetHold) { m.sheetHold = false; m.hold(false); } });
-    if (lastFocus && lastFocus.focus && !lastFocus.closest('.is-clone')) lastFocus.focus();
+    if (lastFocus && lastFocus.focus && !lastFocus.closest('.is-clone')) lastFocus.focus({ preventScroll: true });
   });
   sheet.addEventListener('cancel', function (e) { e.preventDefault(); closeSheet(); });
   sheet.addEventListener('click', function (e) {
