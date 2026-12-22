@@ -1623,6 +1623,13 @@ html{ font-synthesis:none; }
   height:calc(var(--cw) * 1.36 + var(--v-3));      /* 上下にのぞく動画まで入る高さ */
 }
 .reel--y.is-3d li{ top: var(--v-3); }
+.reel--y.is-3d{ touch-action:pan-y; }            /* 題名の上：上下はページのスクロール、左右は列を回す */
+.reel--y.is-3d::before{                          /* 画像の上：上下でも列を回す（画像と画像のすき間も含めて受け取る） */
+  content:""; position:absolute; left:0; top: var(--v-3); bottom:0;
+  width:calc(var(--cw) + var(--h-2));
+}
+.reel--y.is-3d::before,
+.reel--y.is-3d .yt-thumb{ touch-action:pinch-zoom; }
 .reel--y.is-3d .yt-thumb{
   left:0; top:50%; width:var(--cw);
   aspect-ratio:16 / 9;
@@ -3048,7 +3055,9 @@ html{ font-synthesis:none; }
      ・pos は「何番目の動画が真ん中か」（小数）。真ん中からの距離 d で、位置・大きさ・傾き・薄さを決める
      ・5秒ごとに1つ進む。ショート動画とふつうの動画は、同時に動かないよう半分ずらす
      ・となりの動画を押すと真ん中に来る。真ん中の動画を押すと再生する
-     ・ショート動画は指で左右に動かせる。縦の列は、ページのスクロールをじゃましないよう指では動かさない（マウスなら可）
+     ・ショート動画は、指で左右に動かせる
+     ・ふつうの動画（縦の列）は、画像の上なら上下でも左右でも、題名の上なら左右に動かせる。
+       題名の上での上下は、ページのスクロールに使う（ここで画面が止まってしまわないように）
      ・止まる条件：触れている／マウスが乗っている／キーボードで移った／一時停止ボタン／画面の外／小窓が開いている */
   var reels = [];
   function Reel(root) {
@@ -3062,6 +3071,7 @@ html{ font-synthesis:none; }
     var pos = 0, target = 0, raf = 0, last = 0, size = 0, resumeAt = 0;
     var visible = false, hover = false, focus = false;
     var pid = null, mode = '', px = 0, py = 0, sp = 0, lp = 0, lt = 0, vel = 0, suppress = false;
+    var SIDE = 0.65;                                       /* 縦の列を左右に動かすときの進み方（約90pxで1つ） */
     var far = Math.min(2, n / 2);                          /* これより遠い動画は見えない */
     root.classList.add('is-3d');
 
@@ -3156,7 +3166,8 @@ html{ font-synthesis:none; }
       if (t - lt > 90) vel = 0;
       var d = pos - sp;
       var lean = Math.abs(d) < 0.12 ? 0 : (d < 0 ? -0.25 : 0.25);   /* 少し動かしただけでも、次へ進みやすくする */
-      var throwBy = Math.max(-1.4, Math.min(1.4, -vel * 1.4));      /* 勢いよく払うと、その分だけ先まで回る */
+      var most = n > 4 ? 2.4 : 1.4;
+      var throwBy = Math.max(-most, Math.min(most, -vel * 1.4));      /* 勢いよく払うと、その分だけ先まで回る */
       go(Math.round(pos + (Math.abs(throwBy) > Math.abs(lean) ? throwBy : lean)));
     }
     /* マウス */
@@ -3176,20 +3187,30 @@ html{ font-synthesis:none; }
     root.addEventListener('pointerup', up);
     root.addEventListener('pointercancel', up);
     root.addEventListener('lostpointercapture', up);
-    /* 指（横の列だけ）。横とわかったら、ページの縦スクロールを止めて最後まで受け取る */
-    if (!vertical) {
-      root.addEventListener('touchstart', function (e) {
-        if (e.touches.length > 1) { if (mode) end(e.timeStamp); return; }
-        begin(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp);
-      }, { passive: true });
-      root.addEventListener('touchmove', function (e) {
-        if (!mode) return;
-        var t = e.touches[0];
-        if (move(t.clientX, t.clientY, e.timeStamp, 0.6) && e.cancelable) e.preventDefault();
-      }, { passive: false });
-      root.addEventListener('touchend', function (e) { end(e.timeStamp); });
-      root.addEventListener('touchcancel', function (e) { end(e.timeStamp); });
-    }
+    /* 指。列を動かすとわかったら、ページのスクロールを止めて最後まで受け取る */
+    var onThumb = false, side = false;                    /* 縦の列：画像の上から始めたか／左右に動かしているか */
+    root.addEventListener('touchstart', function (e) {
+      if (e.touches.length > 1) { if (mode) end(e.timeStamp); return; }
+      var t = e.touches[0];
+      side = false;
+      onThumb = vertical && t.clientX - root.getBoundingClientRect().left < parts[0].thumb.offsetWidth + 14;
+      begin(t.clientX, t.clientY, e.timeStamp);
+    }, { passive: true });
+    root.addEventListener('touchmove', function (e) {
+      if (!mode) return;
+      var t = e.touches[0], x = t.clientX, y = t.clientY;
+      if (vertical) {
+        if (mode === 'pending' && !side) {
+          var dx = Math.abs(x - px), dy = Math.abs(y - py);
+          if (dx > 5 && dx > dy * (onThumb ? 1 : 0.6)) { side = true; py = lp = px * SIDE; }
+          else if (!onThumb) { if (dy > 10) mode = ''; return; }
+        }
+        if (side) { y = x * SIDE; x = px; }               /* 左右の動きを、上下の動きに読みかえる */
+      }
+      if (move(x, y, e.timeStamp, 0.6) && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    root.addEventListener('touchend', function (e) { end(e.timeStamp); });
+    root.addEventListener('touchcancel', function (e) { end(e.timeStamp); });
     root.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
     /* となりの動画を押したら、再生せずに真ん中へ */
